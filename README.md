@@ -85,7 +85,7 @@ The search endpoint `GET /api/beers/search?query=...` runs this query with the u
 
 ### Testing with Postman
 
-1. In Postman choose **Import** and select `postman/beer-catalog.postman_collection.json`.
+1. Open the cloned repository folder in Postman (local, Git-connected workspace). The collection **Beer Catalog API** is stored in `postman/`.
 2. Start the API. The collection variable `baseUrl` defaults to `http://localhost:3000`.
 3. Send single requests, or run the whole collection in order with the Collection Runner.
 
@@ -101,5 +101,6 @@ _To be completed once the backend and client exist._
 backend/    ASP.NET Core Minimal API
 client/     React client
 database/   JSON exports of both collections and indexes.txt
+okf/        Knowledge base in Open Knowledge Format (assignment summary and project notes)
 postman/    Postman collection for testing and demonstrating the API
 ```

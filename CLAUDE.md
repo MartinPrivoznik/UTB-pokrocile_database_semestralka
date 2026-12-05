@@ -6,24 +6,59 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Agents never commit and never push.** The owner does both personally, after reviewing the changes. This includes subagents, and any command or skill that would commit, push or open a pull request. Leave finished work uncommitted and summarize what changed.
 
-## Keeping documentation and the Postman collection current
+## Keeping documentation, OKF and the Postman collection current
 
-Updating `CLAUDE.md`, `README.md` and the Postman collection is part of every task. Do it in the same task as the change, without being asked; a task is not finished while any of them is out of date.
+Updating `CLAUDE.md`, `README.md`, the OKF bundle and the Postman collection is part of every task. Do it in the same task as the change, without being asked; a task is not finished while any of them is out of date.
 
 - `CLAUDE.md` (this file, for agents): current state, commands (build, run, lint, test, single test), architecture, conventions, decisions made by the owner and pitfalls discovered along the way. Remove what no longer applies instead of only appending.
 - `README.md` (for the reader of the submission): technology stack, data model, text index, endpoints, how to run and repository structure. Keep the six numbered sections, and replace placeholders and the work-in-progress note once they are no longer true.
-- `postman/beer-catalog.postman_collection.json`: every endpoint with its success and error requests. Add, change or remove requests and their status tests along with the API (rules under "API testing: Postman").
+- `okf/`: the knowledge base (rules under "Knowledge base (OKF)").
+- `postman/Beer Catalog API/`: every endpoint with its success and error requests. Add, change or remove requests and their status tests along with the API (rules under "API testing: Postman").
 - When a change affects none of them, leave them as they are. In the final summary, say which were updated.
+
+## Self-contained repository
+
+**Nothing in the repository may link to or mention files outside it.** This applies to code, documentation, the Postman collection and OKF.
+
+## Knowledge base (OKF)
+
+`okf/` is an Open Knowledge Format v0.3 bundle. Start at [okf/index.md](okf/index.md).
+
+**Look there for information about the assignment:** [okf/assignment/](okf/assignment/index.md). It describes the whole assignment on its own.
+
+| Question | File |
+|---|---|
+| What must be built; final checklist | [overview.md](okf/assignment/overview.md) |
+| Topic rules and registration spreadsheet | [topic-and-registration.md](okf/assignment/topic-and-registration.md) |
+| Collections and text index | [database.md](okf/assignment/database.md) |
+| Endpoints, validation, status codes, test plan | [rest-api.md](okf/assignment/rest-api.md) |
+| Client screens | [client.md](okf/assignment/client.md) |
+| What to submit, README sections | [submission.md](okf/assignment/submission.md) |
+| Defense registration and deadlines | [defense.md](okf/assignment/defense.md) |
+| Atlas setup and troubleshooting | [setup.md](okf/assignment/setup.md) |
+| Contradictions and unresolved points | [open-questions.md](okf/assignment/open-questions.md) |
+
+### Keeping OKF current
+
+**Agents extend and update the bundle continuously, as part of every task**, without waiting to be asked.
+
+- Record durable knowledge: decisions and their reasons, data model and architecture changes, answers from the teacher, progress and deadlines, resolved open questions, recurring problems and their fixes.
+- Use the `okf:okf-generate` skill to write and `okf:okf-consume` to answer from the bundle. Without the plugin (`okf@open-knowledge-format`), follow the conventions of the existing files.
+- Only facts you can back up, with `generated` on each concept. Add `sources` only for files inside the repository or public URLs. No `verified` entry unless the owner confirms it.
+- Concepts are self-contained: describe the content itself instead of pointing to documents elsewhere.
+- Update the existing concept instead of adding a duplicate, keep the `index.md` files current and add a dated entry to `okf/log.md`.
+- Validate with the skill's `scripts/validate.py okf` (needs PyYAML; keep the virtualenv outside the repository).
+- The bundle is public: summaries only, no copied course materials, personal contacts, secrets or other students' data.
 
 ## Project
 
 Beer Catalog: semester project for Advanced Database Systems (UTB Zlín). The owner communicates in Czech; code, comments and README are in English. The code has to be explained line by line at the defense, so prefer simple, readable code over abstractions.
 
-This repository is public and is also the submitted work. Never add secrets, course materials or other students' data.
+This repository is public and is also the submitted work. Never add secrets, course materials (the requirement summaries in `okf/` are fine) or other students' data.
 
 ## Current state
 
-Only the skeleton and the Postman collection exist: `backend/`, `client/` and `database/` hold placeholders, and neither project is scaffolded. **Do not create the .NET or React project until asked.** Remove a folder's `.gitkeep` once it has real content.
+Only the skeleton, the Postman collection and the OKF bundle exist: `backend/`, `client/` and `database/` hold placeholders, and neither project is scaffolded. **Do not create the .NET or React project until asked.** Remove a folder's `.gitkeep` once it has real content.
 
 ## Architecture
 
@@ -55,10 +90,10 @@ Exactly two collections, at least 5 documents each, and one text index (`beers`:
 
 ## API testing: Postman
 
-The API is tested and demonstrated at the defense with Postman. `postman/beer-catalog.postman_collection.json` (format v2.1, variable `baseUrl`) has success and error requests for every endpoint, each asserting its status code.
+The API is tested and demonstrated at the defense with Postman. `postman/Beer Catalog API/` is a Postman collection stored as YAML files: one folder per group, one `*.request.yaml` per request, and `.resources/definition.yaml` for descriptions and the `baseUrl` variable. It has success and error requests for every endpoint, each asserting its status code. `postman/.postman/resources.yaml` links it to the Postman workspace.
 
 - Changes to endpoints, URLs, parameters, request or response bodies, validation, status codes, seed data or `PORT` all require a matching change here.
-- Edit the JSON file directly, keep it importable (valid JSON, format v2.1), and keep the "Testing with Postman" part of `README.md` accurate.
+- Edit the YAML files directly, following the layout of the existing ones, and keep the "Testing with Postman" part of `README.md` accurate.
 - When the backend can be run, check the changed requests against it. If you could not, say so in the summary.
 - The requests expect this from the seed data: beer `B01` and brewery `101` exist; beers `B98`, `B99`, `B999` and brewery `999` do not; `hoppy` matches at least one beer and `xyzabc` none.
 - Folders run in order: `B99` is created, edited and deleted, so a full run leaves the data unchanged. Keep it that way.
