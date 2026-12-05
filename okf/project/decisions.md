@@ -3,7 +3,7 @@ type: Decision Log
 title: "Project decisions"
 description: "Decisions made by the owner, with reasons where they are known."
 tags: [project, decisions]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:49:57Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:16:39Z" }
 ---
 
 All entries are as of 2026-12-05. A reason is given only where it is known.
@@ -13,7 +13,7 @@ All entries are as of 2026-12-05. A reason is given only where it is known.
 | Topic: beer catalog (`beers`, `breweries`) | Chosen by the owner |
 | C# Minimal API backend and separate React client | Replaced an earlier plan to use Next.js; the assignment allows other stacks |
 | .NET 10 instead of .NET 11 | Chosen by the owner |
-| Vite, TypeScript and Tailwind CSS for the client | Chosen stack |
+| Vite and TypeScript for the client | Chosen stack |
 | Postman for testing and demonstrating the API | The assignment accepts it as a testing tool |
 | Collection stored as YAML files in `postman/` | Replaced a single exported JSON collection |
 | Postman is used only locally, and the collection is kept up to date with each API change | Chosen by the owner |
@@ -40,3 +40,11 @@ All entries are as of 2026-12-05. A reason is given only where it is known.
 | Services are registered as transient; the database context stays a singleton | Transient services chosen by the owner; `MongoClient` is thread-safe and pools connections, so one instance is reused |
 | The backend can also run with Docker Compose, against the same Atlas database as development | Chosen by the owner |
 | Numbers in request bodies must be JSON numbers | Matches the `abv` rule; decided by the agent during implementation |
+| Mantine as the component library, replacing the earlier choice of Tailwind CSS | Chosen by the owner, for a good-looking client with little code |
+| Client in light layers `ui`, `hooks`, `api`, `domain` | Chosen by the owner |
+| Native `fetch` with own hooks; React Router for navigation | Chosen by the owner |
+| New endpoint `GET /api/breweries` for the brewery selection in the form | Chosen by the owner |
+| Forms are validated only by the API | Chosen by the owner; rules stay in one place and 400 messages can be shown |
+| Client interface in English, light color scheme only, beers shown as a grid of cards | Chosen by the owner |
+| The client runs with the Vite dev server and also in Docker Compose with the backend | Chosen by the owner |
+| The client has its own `client/CLAUDE.md` with its technical information | Proposed by the agent, following the backend |

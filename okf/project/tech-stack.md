@@ -3,7 +3,7 @@ type: Reference
 title: "Technology stack"
 description: "Technologies and tools used in the project, with the versions that are fixed so far."
 tags: [project, technology]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:08:06Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:16:39Z" }
 sources:
   - id: backend
     resource: "../../backend/CLAUDE.md"
@@ -27,9 +27,11 @@ sources:
 | `.env` loading | `DotNetEnv` | 3.2.0 |
 | Validation | Data annotations with built-in Minimal API validation (`AddValidation()`) | part of .NET 10 |
 | Error responses | Problem Details | part of .NET 10 |
-| Client | React with TypeScript | not chosen yet |
-| Client build tool | Vite | not chosen yet |
-| Styling | Tailwind CSS | not chosen yet |
+| Client (planned) | React with TypeScript | React 19 |
+| Client build tool | Vite | 8 |
+| Components and styling | Mantine (MIT licence) | 9 |
+| Routing | React Router | 8 |
+| Client data loading | native `fetch` and own hooks | no library |
 | Containers for the backend (optional way to run it) | Docker with Docker Compose; images `dotnet/sdk:10.0` and `dotnet/aspnet:10.0` | not fixed |
 | API testing and demonstration | Postman | desktop app |
 

@@ -21,7 +21,7 @@ Web application for browsing and managing beers, searching them by name or descr
 | Database | MongoDB Atlas |
 | Backend | C#, .NET 10, ASP.NET Core Minimal API, MongoDB .NET Driver, data annotations |
 | Containers | Docker and Docker Compose (backend, optional) |
-| Client | React, Vite, TypeScript, Tailwind CSS |
+| Client | React, Vite, TypeScript, Mantine, React Router |
 | API testing tool | Postman |
 
 ## 3. Data model

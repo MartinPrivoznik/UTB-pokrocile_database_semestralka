@@ -3,7 +3,7 @@ type: Status
 title: "Progress and next steps"
 description: "What is done, what remains and which questions are open."
 tags: [project, status]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:08:06Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:16:39Z" }
 sources:
   - id: agents
     resource: "../../CLAUDE.md"
@@ -31,7 +31,9 @@ State as of 2026-12-05.
 
 # Remaining
 
+- [ ] Backend: add `GET /api/breweries`
 - [ ] Client project: Home, Details, New, Edit, Delete
+- [ ] Client and backend together in Docker Compose
 - [ ] Run the Postman collection in Postman itself[^agents]
 - [ ] README "How to run" for the client; test the whole section from a fresh clone
 - [ ] ZIP `A26416_BeerCatalog.zip`, upload to Moodle
@@ -40,9 +42,9 @@ State as of 2026-12-05.
 
 Whether the topic is entered in the registration spreadsheet and whether the defense date is registered and confirmed is not recorded yet. See [defense](../assignment/defense.md).
 
-# Undecided
+# Client design
 
-Client package versions.
+Technology, layers and screens of the client are decided ([client](client.md)); no client code yet.
 
 [^agents]: Agent instructions (CLAUDE.md)
 [^readme]: README

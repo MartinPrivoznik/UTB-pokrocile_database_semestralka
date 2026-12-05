@@ -77,14 +77,14 @@ This repository is public and is also the submitted work. Never add secrets, cou
 
 ## Current state
 
-The database is ready: Atlas database `beer_catalog` (17 beers, 8 breweries, text index), exported to `database/`. The backend is implemented ([backend/CLAUDE.md](backend/CLAUDE.md)) and the Postman collection passes against it. The OKF bundle exists. The React project is not scaffolded. **Do not create the React project until asked.** Remove a folder's `.gitkeep` once it has real content.
+The database is ready: Atlas database `beer_catalog` (17 beers, 8 breweries, text index), exported to `database/`. The backend is implemented ([backend/CLAUDE.md](backend/CLAUDE.md)) and the Postman collection passes against it. The OKF bundle exists. The client is designed ([client/CLAUDE.md](client/CLAUDE.md)) but the React project is not scaffolded. **Do not create the React project until asked.** Remove a folder's `.gitkeep` once it has real content.
 
 ## Architecture
 
 React client → REST API (ASP.NET Core Minimal API) → MongoDB Atlas. The client never talks to MongoDB; every database operation goes through the API.
 
 - `backend/`: .NET 10 Minimal API with `MongoDB.Driver`; endpoints in `Endpoints/` call services, which use the driver directly. Details in [backend/CLAUDE.md](backend/CLAUDE.md).
-- `client/`: React, Vite, TypeScript, Tailwind CSS.
+- `client/`: React, Vite, TypeScript, Mantine, React Router; layers `ui` → `hooks` → `api` → `domain`. Details in [client/CLAUDE.md](client/CLAUDE.md).
 - `database/`: `beers.json`, `breweries.json` (JSON array exports) and `indexes.txt` with the `createIndex` command.
 
 The data model, text index and endpoint list are defined in `README.md` (sections 3–5). The six numbered README sections are required by the assignment, and "How to run" must work from a fresh clone.
@@ -108,6 +108,7 @@ Validation decided by the owner: `beer_id`, `name`, `abv` (number 0–70) and `b
 | `DELETE /api/beers/{id}`                                              | 200, 404, 500                                        |
 | `GET /api/beers/{id}/full` (bonus, beer with `brewery`)               | 200, 404, 500                                        |
 
+- Decided, not yet implemented: `GET /api/breweries` (200, 500), all breweries for the client's brewery selection.
 - Errors use the standard .NET Problem Details format: validation errors carry `errors` (field name → list of messages), other errors `title` and possibly `detail`.
 - Documents are addressed by `beer_id` / `brewery_id`, not `_id`.
 - POST rejects a `beer_id` or `brewery_id` that is not a GUID with 400. A non-GUID beer id in a URL is simply not found (404).

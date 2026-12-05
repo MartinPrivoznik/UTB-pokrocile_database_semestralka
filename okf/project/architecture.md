@@ -3,7 +3,7 @@ type: Reference
 title: "Architecture"
 description: "How the client, API and database fit together and what each folder is responsible for."
 tags: [project, architecture]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:49:57Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:16:39Z" }
 sources:
   - id: backend
     resource: "../../backend/CLAUDE.md"
@@ -39,6 +39,10 @@ One project in `backend/BeerCatalog.Api/` with a `backend/BeerCatalog.slnx` solu
 # Containers
 
 The backend can also run in Docker: `backend/Dockerfile` builds it and `backend/docker-compose.yml` starts the single service `api`. There is no database container; it connects to the same Atlas database as development, configured by `backend/.env`. The port is published on the local computer only.[^backend]
+
+# Client layers
+
+Planned: `ui` → `hooks` → `api` → `domain`, see [client](client.md).
 
 See [API](api.md), [client](client.md) and [data model](data-model.md). The backend exists; no client code yet ([progress](progress.md)).
 
