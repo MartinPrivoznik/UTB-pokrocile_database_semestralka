@@ -2,6 +2,8 @@
 
 ## 2026-12-05
 
+* README shortened and the final check recorded in [progress](project/progress.md).
+
 * Search runs while typing; it stays plain `$text`: [client](project/client.md), [pitfalls](project/pitfalls.md) and [decisions](project/decisions.md).
 
 * Merged the root compose setup into one file: [architecture](project/architecture.md) and [decisions](project/decisions.md).

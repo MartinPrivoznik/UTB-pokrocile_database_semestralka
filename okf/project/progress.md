@@ -3,7 +3,7 @@ type: Status
 title: "Progress and next steps"
 description: "What is done, what remains and which questions are open."
 tags: [project, status]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:51:06Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:55:50Z" }
 sources:
   - id: agents
     resource: "../../CLAUDE.md"
@@ -31,13 +31,14 @@ State as of 2026-12-05.
 - Live search with a debounce added to the client. A trial of partial-word search in the backend was removed again; the collection has 21 requests.
 - Client with Home, Details, New, Edit and Delete. A browser walkthrough with headless Chrome passed against the Vite server and against Docker Compose on 2026-12-05.
 - Client and backend together in Docker Compose on `http://localhost:3000`, through nested compose files. On 2026-12-05 the browser walkthrough and all 21 Postman requests, replayed by a script, passed there.
-- Exports and `indexes.txt` in `database/` (re-export after later data changes; import into a fresh cluster not yet tested).
+- Exports and `indexes.txt` in `database/`; on 2026-12-05 they matched the Atlas data.
+- Final check on 2026-12-05 from an unpacked archive: the README import commands into an empty local MongoDB, running without Docker (21 requests and the browser walkthrough passed, 500 with the database stopped) and with Docker Compose against Atlas.
 
 # Remaining
 
 - [ ] Owner's own check of the client in a browser
 - [ ] Run the Postman collection in Postman itself[^agents]
-- [ ] Test the whole README "How to run" from a fresh clone
+- [ ] Make the GitHub repository public or share it with the teacher (an anonymous request got 404 on 2026-12-05)
 - [ ] ZIP `A26416_BeerCatalog.zip`, upload to Moodle
 
 # Registration

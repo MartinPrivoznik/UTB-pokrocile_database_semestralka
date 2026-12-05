@@ -9,59 +9,55 @@ Semester project for Advanced Database Systems, Tomas Bata University in Zlín.
 | Student ID | A26416 |
 | Name | Martin Přívozník |
 | Project title | Beer Catalog |
-
-Web application for browsing and managing beers, searching them by name or description, and viewing information about the brewery that makes each beer.
+| Description | Web application to list, search, add, edit and delete beers and to show the brewery of each beer |
 
 ## 2. Technology stack
 
 | Part | Technology |
 |---|---|
 | Database | MongoDB Atlas |
-| Backend | C#, .NET 10, ASP.NET Core Minimal API, MongoDB .NET Driver, data annotations |
-| Containers | Docker and Docker Compose (optional); nginx serves the client there |
-| Client | React, Vite, TypeScript, Mantine, React Router |
+| Backend | C#, .NET 10, ASP.NET Core Minimal API, MongoDB .NET Driver |
+| Client | React, TypeScript, Vite, Mantine, React Router |
 | API testing tool | Postman |
+| Containers (optional) | Docker Compose, nginx |
 
 ## 3. Data model
 
-**Collection A: `beers`**
+Database `beer_catalog`. Identifiers are GUIDs stored as lowercase text.
+
+**Collection A: `beers`** (17 documents)
 
 | Field | Type | Description |
 |---|---|---|
-| `beer_id` | string (GUID) | Own identifier |
+| `beer_id` | string | Identifier |
 | `name` | string | Beer name |
-| `style` | string | Beer style, e.g. Lager, IPA, Stout |
-| `abv` | double | Alcohol by volume in percent |
-| `brewery_id` | string (GUID) | Reference to a brewery |
-| `description` | string | Free-text description |
+| `style` | string | Beer style |
+| `abv` | double | Alcohol by volume in % |
+| `brewery_id` | string | Brewery of the beer |
+| `description` | string | Description |
 
-**Collection B: `breweries`**
+**Collection B: `breweries`** (8 documents)
 
 | Field | Type | Description |
 |---|---|---|
-| `brewery_id` | string (GUID) | Own identifier |
+| `brewery_id` | string | Identifier |
 | `name` | string | Brewery name |
 | `city` | string | City |
 | `founded_year` | int | Year of foundation |
 
 **Common field:** `beers.brewery_id` → `breweries.brewery_id`
 
-The database is `beer_catalog`, with 17 beers from 8 existing Czech breweries. Beer facts (alcohol content, style, brewery) were collected from public sources in December 2026 and may differ between batches. Exports of both collections are in `database/`. Identifiers are GUIDs stored as lowercase text.
+The data describes Czech beers and breweries and was collected from public sources in December 2026. Exports are in `database/`.
 
 ## 4. Text index
 
-| | |
-|---|---|
-| Collection | `beers` |
-| Indexed fields | `name`, `description` |
-
-Index creation:
+Collection `beers`, fields `name` and `description`:
 
 ```js
 db.beers.createIndex({ name: "text", description: "text" })
 ```
 
-Text search query:
+`GET /api/beers/search?query=...` runs this query with the value of `query` as the search term:
 
 ```js
 db.beers.find(
@@ -70,11 +66,9 @@ db.beers.find(
 ).sort({ score: { $meta: "textScore" } })
 ```
 
-The search endpoint `GET /api/beers/search?query=...` runs this query with the user's search term and returns the matching beers ordered by relevance (`textScore`).
+Results are sorted by relevance (`textScore`). The search matches whole words (with English stemming), not parts of words.
 
-The text index matches whole words (after English stemming), not parts of words. In the client the search runs while the user types, so results appear once a word is complete.
-
-Besides the text index, a unique index on `beer_id` prevents two beers with the same identifier:
+A second index keeps `beer_id` unique:
 
 ```js
 db.beers.createIndex({ beer_id: 1 }, { unique: true, name: "beer_id_unique" })
@@ -86,41 +80,29 @@ db.beers.createIndex({ beer_id: 1 }, { unique: true, name: "beer_id_unique" })
 |---|---|---|
 | GET | `/api/beers` | All beers |
 | GET | `/api/beers/search?query=...` | Text search in beers |
-| GET | `/api/beers/{id}` | One beer by `beer_id` |
-| GET | `/api/breweries` | Bonus: all breweries, for the brewery selection in the client |
-| GET | `/api/breweries/{id}` | One brewery by `brewery_id` |
+| GET | `/api/beers/{id}` | One beer |
+| GET | `/api/breweries/{id}` | One brewery |
 | POST | `/api/beers` | Add a beer |
-| PUT | `/api/beers/{id}` | Edit a beer |
+| PUT | `/api/beers/{id}` | Edit a beer (only the sent fields) |
 | DELETE | `/api/beers/{id}` | Delete a beer |
-| GET | `/api/beers/{id}/full` | Bonus: one beer with its brewery, joined by `$lookup` |
+| GET | `/api/breweries` | Bonus: all breweries |
+| GET | `/api/beers/{id}/full` | Bonus: a beer with its brewery (`$lookup`) |
 
-Errors are returned as JSON in the Problem Details format: validation errors (400) list the messages per field in `errors`; 404 and 409 explain the problem in `detail`.
+Errors are returned as JSON (Problem Details). Validation errors (400) are listed in `errors`; 404 and 409 are explained in `detail`; a database failure returns 500.
 
 ### Testing with Postman
 
-1. Open the cloned repository folder in Postman (local, Git-connected workspace). The collection **Beer Catalog API** is stored in `postman/`.
-2. Start the API. The collection variable `baseUrl` defaults to `http://localhost:3000`.
-3. Send single requests, or run the whole collection in order with the Collection Runner.
-
-The collection has a successful request for every endpoint and error requests (400, 404, 409) where the endpoint returns them, and checks the returned status code. It creates a temporary beer and deletes it again; the ids it uses are collection variables.
+The collection **Beer Catalog API** is in `postman/`. Open the project folder in Postman as a local workspace, start the application and run the collection in order. The variable `baseUrl` is `http://localhost:3000`.
 
 ## 6. How to run
 
-The whole project (backend and client) can be started [with Docker](#option-a-with-docker-compose) or [without it](#option-b-without-docker). Steps 1 and 2 are the same for both.
+Requirements: a MongoDB Atlas cluster and either Docker (Compose 2.24 or newer), or .NET 10 SDK and Node.js 22.22 or newer.
 
-| Way of running | Needed | Application address |
-|---|---|---|
-| With Docker | Docker with Docker Compose 2.24 or newer | `http://localhost:3000` |
-| Without Docker | .NET 10 SDK, Node.js 22.22 or newer (with npm) | `http://localhost:5173` |
+Commands start in the project root.
 
-Both also need a MongoDB Atlas cluster. Run the commands from the repository root unless a step says otherwise.
+### Step 1: Import data
 
-### Step 1: Database
-
-Skip this step if you connect to a cluster that already holds the `beer_catalog` database.
-
-1. In Atlas, create a database user and allow your IP address under Network Access.
-2. Import both collections into the empty database and create the indexes. This needs [MongoDB Database Tools](https://www.mongodb.com/docs/database-tools/) (`mongoimport`) and [`mongosh`](https://www.mongodb.com/docs/mongodb-shell/); the commands are for a Bash-like shell:
+Skip this step if the cluster already contains `beer_catalog`. In Atlas, create a database user and allow your IP address (Network Access). The commands need [MongoDB Database Tools](https://www.mongodb.com/docs/database-tools/) and [mongosh](https://www.mongodb.com/docs/mongodb-shell/).
 
 ```bash
 export MONGODB_URI="your_mongodb_connection_string"
@@ -131,63 +113,34 @@ mongosh "$MONGODB_URI" --eval 'db.getSiblingDB("beer_catalog").beers.createIndex
 mongosh "$MONGODB_URI" --eval 'db.getSiblingDB("beer_catalog").beers.createIndex({ beer_id: 1 }, { unique: true, name: "beer_id_unique" })'
 ```
 
-The same can be done in MongoDB Compass: import the two JSON files and run the commands from `database/indexes.txt` in its shell.
+Alternatively, import the JSON files in MongoDB Compass and run the commands from `database/indexes.txt`.
 
-### Step 2: Configuration
-
-Create `backend/.env` from the template and put your connection string in it:
+### Step 2: Configure
 
 ```bash
 cp backend/.env.example backend/.env
 ```
 
-| Variable | Meaning |
-|---|---|
-| `MONGODB_URI` | MongoDB Atlas connection string |
-| `DB_NAME` | Database name, `beer_catalog` |
-| `PORT` | Port of the API, `3000` (the client expects this value) |
+In `backend/.env`, set `MONGODB_URI`. Keep `DB_NAME=beer_catalog` and `PORT=3000`.
 
-The file holds a password and is ignored by Git.
-
-### Option A: With Docker Compose
-
-Nothing else has to be installed. From the repository root:
+### Step 3, option A: Run with Docker
 
 ```bash
 docker compose up --build
 ```
 
-The first run takes longer, because the images are downloaded and built. Then open **`http://localhost:3000`**.
+Open `http://localhost:3000`. To stop, press `Ctrl+C` and run `docker compose down`.
 
-| Service | Content |
-|---|---|
-| `client` | nginx serving the built React application on port 3000 and forwarding `/api` to the backend |
-| `api` | The ASP.NET Core API, reachable through the client, for example `http://localhost:3000/api/beers` |
+### Step 3, option B: Run without Docker
 
-The root `docker-compose.yml` is built from `client/docker-compose.yml` and `backend/docker-compose.yml`.
-
-| Task | Command |
-|---|---|
-| Start in the background | `docker compose up --build -d` |
-| Show the logs | `docker compose logs -f` |
-| Stop and remove the containers | `docker compose down` (after `Ctrl+C` if running in the foreground) |
-
-Keep `--build`, so that the containers contain the current code.
-
-### Option B: Without Docker
-
-Use two terminals and keep both running.
-
-**Terminal 1, backend:**
+Terminal 1, backend (wait for `Now listening on: http://localhost:3000`):
 
 ```bash
 cd backend
 dotnet run --project BeerCatalog.Api
 ```
 
-Wait for `Now listening on: http://localhost:3000`. The solution `backend/BeerCatalog.slnx` can also be opened and started in an IDE.
-
-**Terminal 2, client:**
+Terminal 2, client:
 
 ```bash
 cd client
@@ -195,40 +148,24 @@ npm install
 npm run dev
 ```
 
-Open **`http://localhost:5173`**. The development server forwards requests starting with `/api` to the backend. Stop each part with `Ctrl+C`.
-
-### Only the backend in Docker
-
-For work on the client, the API alone can run in a container instead of terminal 1, on the same port:
-
-```bash
-cd backend
-docker compose up --build
-```
-
-### Check that it works
-
-- The Home page lists the beers, and typing `hoppy` in the search field shows the matching ones.
-- `http://localhost:3000/api/beers` returns JSON, in both ways of running.
-- The Postman collection runs against `http://localhost:3000` (see [Testing with Postman](#testing-with-postman)).
+Open `http://localhost:5173`.
 
 ### Troubleshooting
 
 | Problem | Solution |
 |---|---|
 | `MONGODB_URI is missing` | Create `backend/.env` (step 2) |
-| `Could not connect to MongoDB` | Check the connection string, the database user and the allowed IP address in Atlas |
-| Port 3000 is already in use | Only one of these can run at a time: the whole application in Docker, the backend in Docker, or `dotnet run` |
-| "The API is not reachable" in the client | Check that the backend is running; right after the start, wait a few seconds and reload the page |
-| `dotnet` does not find a suitable SDK | Install the .NET 10 SDK; `backend/global.json` requires it |
+| `Could not connect to MongoDB` | Check the connection string, database user and allowed IP address |
+| Port 3000 is in use | Stop the other instance (Docker or `dotnet run`) |
+| "The API is not reachable" in the client | Check that the backend is running, then reload the page |
 
-## Repository structure
+## Project structure
 
-```
-backend/            ASP.NET Core Minimal API
-client/             React client
-database/           JSON exports of both collections and indexes.txt
-okf/                Knowledge base in Open Knowledge Format (assignment summary and project notes)
-postman/            Postman collection for testing and demonstrating the API
-docker-compose.yml  starts the whole application in Docker
-```
+| Path | Content |
+|---|---|
+| `backend/` | API |
+| `client/` | Web client |
+| `database/` | JSON exports and `indexes.txt` |
+| `postman/` | Postman collection |
+| `okf/` | Notes about the assignment and the project (Open Knowledge Format) |
+| `docker-compose.yml` | Starts the backend and the client in Docker |
