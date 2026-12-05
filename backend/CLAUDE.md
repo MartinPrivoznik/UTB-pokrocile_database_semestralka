@@ -4,7 +4,7 @@ Technical instructions for the backend of Beer Catalog. Repository-wide rules (G
 
 ## Current state
 
-The backend is implemented: the seven endpoints and the bonus `GET /api/beers/{id}/full`. All requests of the Postman collection returned the expected status on 2026-12-05, both with `dotnet run` (launch profile) and with Docker Compose.
+The backend is implemented: the seven endpoints and the bonuses `GET /api/beers/{id}/full` and `GET /api/breweries`. All requests of the Postman collection returned the expected status on 2026-12-05, both with `dotnet run` (launch profile) and with Docker Compose.
 
 ## Stack
 
@@ -64,7 +64,7 @@ backend/
 ## Docker
 
 - `Dockerfile`: multi-stage build (SDK image publishes, ASP.NET Core runtime image runs as the unprivileged `$APP_UID` user). The build context is `backend/`.
-- `docker-compose.yml`: one service `api`; there is no database container, it uses the same Atlas database as development. `env_file: .env` passes the configuration; `API_HOST=0.0.0.0` makes the API reachable from outside the container; the port is published on `127.0.0.1:${PORT}` only.
+- `docker-compose.yml` (also included by `../docker-compose.yml`, which adds the client): one service `api`; there is no database container, it uses the same Atlas database as development. `env_file: .env` passes the configuration; `API_HOST=0.0.0.0` makes the API reachable from outside the container; the port is published on `127.0.0.1:${PORT}` only.
 - `.dockerignore` keeps `.env` out of the image, and the host's `bin`/`obj` out of the build. There is no `.env` file in the container; `DotNetEnv` does nothing then.
 - `API_HOST` (default `localhost`) is set only by Compose; it does not belong in `.env`.
 - The container runs in the Production environment.
@@ -124,7 +124,7 @@ Run from `backend/`, where `global.json` selects the .NET 10 SDK (if the default
 dotnet build BeerCatalog.slnx
 dotnet run --project BeerCatalog.Api
 dotnet format BeerCatalog.slnx
-docker compose up --build
+docker compose up --build    # without --build an older image is started
 ```
 
 There is no test project; the API is tested with the Postman collection.

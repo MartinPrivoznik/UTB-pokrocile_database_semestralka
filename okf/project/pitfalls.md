@@ -1,9 +1,9 @@
 ---
 type: Playbook
 title: "Technical pitfalls"
-description: "Known traps in ASP.NET Core and MongoDB for this project."
+description: "Known traps in ASP.NET Core, MongoDB, the client and containers for this project."
 tags: [project, troubleshooting]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:36:10Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:25:50Z" }
 sources:
   - id: agents
     resource: "../../CLAUDE.md"
@@ -31,5 +31,11 @@ Traps expected or met in this project; the search behaviour was observed on the 
 | Text search matches whole words | A fragment of a word does not match | Demonstrate with whole words such as `hoppy`, `lager`, `IPA` |
 
 [^agents] General connection problems are in [setup and troubleshooting](../assignment/setup.md).
+
+# Client and containers
+
+- A stopped API behind a proxy answers without a Problem Details body (502 or 504), so the client must not assume JSON in error responses.
+- Fields that are empty are left out of the request; an empty string as `abv` would be a type error without field messages.
+- `docker compose up` without `--build` starts the image built earlier, which may lack recent changes.
 
 [^agents]: Agent instructions (CLAUDE.md)

@@ -1,0 +1,7 @@
+# Installed and built inside the image.
+node_modules
+dist
+
+# Local configuration never belongs in the image.
+.env
+.env.*

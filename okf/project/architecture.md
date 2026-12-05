@@ -3,7 +3,7 @@ type: Reference
 title: "Architecture"
 description: "How the client, API and database fit together and what each folder is responsible for."
 tags: [project, architecture]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:16:39Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:25:50Z" }
 sources:
   - id: backend
     resource: "../../backend/CLAUDE.md"
@@ -21,7 +21,7 @@ The client never talks to MongoDB; every database operation goes through the API
 
 | Component | Responsibility |
 |---|---|
-| `backend/` | The seven endpoints, input validation, status codes, database access, configuration from `backend/.env` |
+| `backend/` | The seven endpoints and two bonus ones, input validation, status codes, database access, configuration from `backend/.env` |
 | `client/` | Home and Details screens, forms, displaying API errors |
 | `database/` | Exported data of both collections and the text index command |
 | `postman/` | Executable description of the expected API behaviour |
@@ -38,13 +38,13 @@ One project in `backend/BeerCatalog.Api/` with a `backend/BeerCatalog.slnx` solu
 
 # Containers
 
-The backend can also run in Docker: `backend/Dockerfile` builds it and `backend/docker-compose.yml` starts the single service `api`. There is no database container; it connects to the same Atlas database as development, configured by `backend/.env`. The port is published on the local computer only.[^backend]
+The backend can also run in Docker: `backend/Dockerfile` builds it and `backend/docker-compose.yml` starts the service `api`. The `docker-compose.yml` in the repository root includes that file and adds the service `client` (built by `client/Dockerfile`, served by nginx, which forwards `/api` to `api`). There is no database container; it connects to the same Atlas database as development, configured by `backend/.env`. Ports are published on the local computer only.[^backend]
 
 # Client layers
 
-Planned: `ui` → `hooks` → `api` → `domain`, see [client](client.md).
+`ui` → `hooks` → `api` → `domain`, see [client](client.md).
 
-See [API](api.md), [client](client.md) and [data model](data-model.md). The backend exists; no client code yet ([progress](progress.md)).
+See [API](api.md), [client](client.md) and [data model](data-model.md). Backend and client exist ([progress](progress.md)).
 
 [^agents]: Agent instructions (CLAUDE.md)
 [^backend]: Backend instructions

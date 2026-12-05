@@ -77,7 +77,7 @@ This repository is public and is also the submitted work. Never add secrets, cou
 
 ## Current state
 
-The database is ready: Atlas database `beer_catalog` (17 beers, 8 breweries, text index), exported to `database/`. The backend is implemented ([backend/CLAUDE.md](backend/CLAUDE.md)) and the Postman collection passes against it. The OKF bundle exists. The client is designed ([client/CLAUDE.md](client/CLAUDE.md)) but the React project is not scaffolded. **Do not create the React project until asked.** Remove a folder's `.gitkeep` once it has real content.
+The database is ready: Atlas database `beer_catalog` (17 beers, 8 breweries, text index), exported to `database/`. The backend ([backend/CLAUDE.md](backend/CLAUDE.md)) and the client ([client/CLAUDE.md](client/CLAUDE.md)) are implemented. The Postman collection passes against the API, and the client was checked in a browser with the Vite server and with Docker Compose. The OKF bundle exists. Remove a folder's `.gitkeep` once it has real content.
 
 ## Architecture
 
@@ -86,6 +86,7 @@ React client → REST API (ASP.NET Core Minimal API) → MongoDB Atlas. The clie
 - `backend/`: .NET 10 Minimal API with `MongoDB.Driver`; endpoints in `Endpoints/` call services, which use the driver directly. Details in [backend/CLAUDE.md](backend/CLAUDE.md).
 - `client/`: React, Vite, TypeScript, Mantine, React Router; layers `ui` → `hooks` → `api` → `domain`. Details in [client/CLAUDE.md](client/CLAUDE.md).
 - `database/`: `beers.json`, `breweries.json` (JSON array exports) and `indexes.txt` with the `createIndex` command.
+- `docker-compose.yml` (root): includes `backend/docker-compose.yml` and adds the client.
 
 The data model, text index and endpoint list are defined in `README.md` (sections 3–5). The six numbered README sections are required by the assignment, and "How to run" must work from a fresh clone.
 
@@ -102,13 +103,13 @@ Validation decided by the owner: `beer_id`, `name`, `abv` (number 0–70) and `b
 | `GET /api/beers`                                                      | 200, 500                                             |
 | `GET /api/beers/search?query=` (`$text`, sorted by `textScore`)       | 200 (also for `[]`), 400 missing or blank query, 500 |
 | `GET /api/beers/{id}`                                                 | 200, 404, 500                                        |
+| `GET /api/breweries` (bonus, for the client's brewery selection)      | 200, 500                                             |
 | `GET /api/breweries/{id}`                                             | 200, 400 non-GUID id, 404, 500                       |
 | `POST /api/beers`                                                     | 201, 400, 409 duplicate `beer_id`, 500               |
 | `PUT /api/beers/{id}` (changes only the fields sent, never `beer_id`) | 200, 400, 404, 500                                   |
 | `DELETE /api/beers/{id}`                                              | 200, 404, 500                                        |
 | `GET /api/beers/{id}/full` (bonus, beer with `brewery`)               | 200, 404, 500                                        |
 
-- Decided, not yet implemented: `GET /api/breweries` (200, 500), all breweries for the client's brewery selection.
 - Errors use the standard .NET Problem Details format: validation errors carry `errors` (field name → list of messages), other errors `title` and possibly `detail`.
 - Documents are addressed by `beer_id` / `brewery_id`, not `_id`.
 - POST rejects a `beer_id` or `brewery_id` that is not a GUID with 400. A non-GUID beer id in a URL is simply not found (404).
@@ -134,7 +135,11 @@ The API is tested and demonstrated at the defense with Postman. `postman/Beer Ca
 
 ## Commands
 
-Backend (from `backend/`, needs the .NET 10 SDK and `backend/.env`): `dotnet build BeerCatalog.slnx`, `dotnet run --project BeerCatalog.Api`, `dotnet format BeerCatalog.slnx`. With Docker instead of the SDK: `docker compose up --build`. There are no client commands yet.
+Backend (from `backend/`, needs the .NET 10 SDK and `backend/.env`): `dotnet build BeerCatalog.slnx`, `dotnet run --project BeerCatalog.Api`, `dotnet format BeerCatalog.slnx`. With Docker instead of the SDK: `docker compose up --build`.
+
+Client (from `client/`): `npm install`, `npm run dev` (port 5173, needs the backend on 3000), `npm run build` (includes the type check), `npm run lint`. There are no unit tests.
+
+Whole application (from the repository root): `docker compose up --build` (client on 8080, API on 3000).
 
 After data changes in Atlas, re-export both collections (`MONGODB_URI` set):
 

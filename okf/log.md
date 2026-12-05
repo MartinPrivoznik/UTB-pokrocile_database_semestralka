@@ -2,6 +2,8 @@
 
 ## 2026-12-05
 
+* Implemented the client, the brewery list endpoint and Docker for the whole application: [client](project/client.md), [API](project/api.md), [architecture](project/architecture.md), [technology stack](project/tech-stack.md), [development](project/development.md), [Postman collection](project/postman.md), [pitfalls](project/pitfalls.md), [decisions](project/decisions.md) and [progress](project/progress.md).
+
 * Recorded the client design (Mantine instead of Tailwind CSS, layers, new brewery list endpoint): [client](project/client.md), [technology stack](project/tech-stack.md), [architecture](project/architecture.md), [decisions](project/decisions.md) and [progress](project/progress.md).
 
 * Checked that the backend starts with the launch profile and with Docker Compose: [progress](project/progress.md) and [technology stack](project/tech-stack.md).

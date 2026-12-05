@@ -4,7 +4,7 @@ Technical instructions for the web client of Beer Catalog. Repository-wide rules
 
 ## Current state
 
-Planned, not implemented. **Do not create the React project until asked.**
+Implemented. On 2026-12-05 the walkthrough (list, search, details, add, edit, delete, API messages, API not running) passed in headless Chrome against `npm run dev` and against Docker Compose.
 
 ## Goal
 
@@ -20,7 +20,7 @@ A small, minimalistic but good-looking client with little code. Prefer ready-mad
 | Routing | React Router 8 (`react-router`; needs Node 22.22+ and React 19.2.7+) |
 | Data loading | Native `fetch` and own small hooks; no axios, no TanStack Query |
 
-Add no other packages without asking. Check the current versions when scaffolding.
+Add no other packages without asking.
 
 ## Architecture
 
@@ -33,19 +33,20 @@ ui  -->  hooks  -->  api  -->  domain
 ```
 client/src/
   domain/       beer.ts, brewery.ts: types only, no imports from other layers
-  api/          http.ts (fetch, errors), beerApi.ts, breweryApi.ts: one function per endpoint
-  hooks/        loading, error and save/delete logic used by the pages
+  api/          http.ts (fetch, ApiError), beerApi.ts, breweryApi.ts: one function per endpoint
+  hooks/        useLoad (generic loading), useBeers, useBeer, useBreweries, useBeerActions, errorMessages
   ui/
-    pages/        HomePage, BeerPage, NewBeerPage
-    components/   BeerCard, BeerForm, ErrorAlert, ...
+    pages/        HomePage, BeerPage (details, edit mode, delete), NewBeerPage
+    components/   BeerCard, BeerBadges, BeerDetails, BeerForm, ConfirmDelete, ErrorAlert
   App.tsx       layout and routes
-  main.tsx      MantineProvider, router, start
+  main.tsx      MantineProvider (theme), router, start
 ```
 
 - `ui` never calls `fetch` and never imports from `api`; it uses hooks and `domain` types.
 - `hooks` know nothing about markup or Mantine. `api` knows nothing about React.
 - Any layer may import `domain`.
 - No repository interfaces, use case classes or dependency injection container.
+- Navigation belongs to the pages; `useBeerActions` only reports success.
 
 ## Screens
 
@@ -55,7 +56,6 @@ client/src/
 | `/beers/:id` | Details of the beer and its brewery; Edit switches to a prefilled form; Delete opens a confirmation modal | `GET /api/beers/{id}`, `GET /api/breweries/{brewery_id}`, `PUT`, `DELETE`; `GET /api/breweries` for the form |
 | `/beers/new` | Empty form | `GET /api/breweries`, `POST /api/beers` |
 
-- `GET /api/breweries` does not exist yet; add it to the backend (with Postman, README and OKF) before the client needs it.
 - Search runs on submit; an empty field loads all beers again, no result shows a "not found" message.
 - After add, edit or delete navigate to `/`; the page loads fresh data when it opens.
 - Details uses the two separate requests required by the assignment, not `/full`.
@@ -66,10 +66,25 @@ client/src/
 - Validation happens only in the API. The client shows the messages of the Problem Details response: all of `errors`, otherwise `detail`, otherwise `title`.
 - `beer_id` of a new beer is `crypto.randomUUID()`.
 - Leave empty number and select fields out of the request body, so the API reports them as required. An empty string as `abv` is a JSON type error without field messages.
-- `PUT` keeps fields that are not sent, so in Edit mode a cleared ABV must not be dropped silently (mark the input `required` in that mode).
+- `PUT` keeps fields that are not sent, so in Edit mode the ABV input is `required`: a cleared value must not be dropped silently.
 - When the API is not running, the proxy answers with an error without a Problem Details body (or `fetch` fails). Show a clear message in both cases.
 
 ## Running
 
-- Development: `npm run dev` with the Vite proxy forwarding `/api` to `http://localhost:3000`. No CORS.
-- Docker: a client image (Node build stage, nginx serving the build and forwarding `/api` to the `api` service), published on `127.0.0.1` only. A `docker-compose.yml` in the repository root starts both; prefer `include` of `backend/docker-compose.yml`, so that the backend can still be started alone. Verify this when implementing.
+```bash
+npm install
+npm run dev      # http://localhost:5173, /api is forwarded to http://localhost:3000
+npm run build    # type check and production build into dist/
+npm run lint     # oxlint
+```
+
+- Docker: `Dockerfile` (Node build stage, unprivileged nginx on 8080) and `nginx.conf` (forwards `/api` to the `api` service, serves `index.html` for unknown paths). `../docker-compose.yml` includes the backend's compose file and adds the service `client`, published on `127.0.0.1:8080`.
+- The proxy targets in `vite.config.ts` and `nginx.conf` are fixed to port 3000; change them together with `PORT`.
+
+## Pitfalls
+
+- `useLoad` runs again when the `load` function changes, so wrap it in `useCallback` or pass a module-level function; an inline function would load forever.
+- Mantine's `NumberInput` gives a string while the value is empty or unfinished (`""`, `"5.0"`); convert before sending.
+- Do not set `min` or `max` on the ABV input: Mantine would silently correct the value and the API message would never appear.
+- `depends_on` does not wait until the API has connected to Atlas; a page opened in the first moment shows "not reachable" and works after a reload.
+- The build warns that the JavaScript chunk is slightly over 500 kB (mostly Mantine); this is expected.

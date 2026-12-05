@@ -3,7 +3,7 @@ type: Reference
 title: "Technology stack"
 description: "Technologies and tools used in the project, with the versions that are fixed so far."
 tags: [project, technology]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:16:39Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:25:50Z" }
 sources:
   - id: backend
     resource: "../../backend/CLAUDE.md"
@@ -27,12 +27,12 @@ sources:
 | `.env` loading | `DotNetEnv` | 3.2.0 |
 | Validation | Data annotations with built-in Minimal API validation (`AddValidation()`) | part of .NET 10 |
 | Error responses | Problem Details | part of .NET 10 |
-| Client (planned) | React with TypeScript | React 19 |
-| Client build tool | Vite | 8 |
-| Components and styling | Mantine (MIT licence) | 9 |
-| Routing | React Router | 8 |
+| Client | React with TypeScript | React 19.3, TypeScript 7.0 |
+| Client build tool and linter | Vite, `oxlint` | Vite 8.4 |
+| Components and styling | Mantine (MIT licence): core, form, hooks | 9.9 |
+| Routing | React Router | 8.5 |
 | Client data loading | native `fetch` and own hooks | no library |
-| Containers for the backend (optional way to run it) | Docker with Docker Compose; images `dotnet/sdk:10.0` and `dotnet/aspnet:10.0` | not fixed |
+| Containers (optional way to run the application) | Docker with Docker Compose; images `dotnet/sdk:10.0`, `dotnet/aspnet:10.0`, `node:26-alpine`, `nginxinc/nginx-unprivileged:stable-alpine` | not fixed |
 | API testing and demonstration | Postman | desktop app |
 
 [^readme]
@@ -48,7 +48,7 @@ Checked on 2026-12-05. These are not requirements of the project.
 | mongosh | 2.14.3 | Database work, text index |
 | mongoexport / mongoimport | 100.16.1 | JSON export and import |
 | Postman | 12.39.6 | API testing |
-| Docker Desktop (Docker / Compose) | 29.10.1 / 5.8.1 | Running the backend in a container |
+| Docker Desktop (Docker / Compose) | 29.10.1 / 5.8.1 | Running the application in containers |
 
 # Knowledge and agent tooling
 

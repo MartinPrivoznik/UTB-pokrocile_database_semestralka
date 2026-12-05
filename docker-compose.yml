@@ -1,0 +1,13 @@
+# The whole application: docker compose up --build
+include:
+  # The backend service "api"; it can still be started alone from the backend folder.
+  - backend/docker-compose.yml
+
+services:
+  client:
+    build: ./client
+    ports:
+      # Published only on this computer.
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - api

@@ -3,7 +3,7 @@ type: Playbook
 title: "Postman collection"
 description: "Layout, requests, test data expectations and use of the Beer Catalog API collection."
 tags: [project, postman, testing]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:36:10Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:25:50Z" }
 sources:
   - id: collection
     resource: "../../postman/Beer%20Catalog%20API/.resources/definition.yaml"
@@ -19,7 +19,7 @@ sources:
     title: "README"
 ---
 
-Postman is used to test the API and to demonstrate it at the defense. It is used only locally, on the files in the repository.[^agents] The collection **Beer Catalog API** has 20 requests in 7 folders.[^collection] On 2026-12-05 all requests returned the expected status when replayed against the API by a script; they have not been run in the Postman application.
+Postman is used to test the API and to demonstrate it at the defense. It is used only locally, on the files in the repository.[^agents] The collection **Beer Catalog API** has 21 requests in 7 folders.[^collection] On 2026-12-05 all requests returned the expected status when replayed against the API by a script; they have not been run in the Postman application.
 
 # Layout
 
@@ -70,6 +70,7 @@ Requests with a body add `headers` (`Content-Type: application/json`) and `body`
 | 2. Beer detail | Unknown beer (404) | `GET /api/beers/{{unknownId}}` |  | 404 |
 | 2. Beer detail | Beer with brewery (200) | `GET /api/beers/{{beerId}}/full` | bonus | 200 |
 | 2. Beer detail | Unknown beer with brewery (404) | `GET /api/beers/{{unknownId}}/full` | bonus | 404 |
+| 3. Brewery detail | All breweries (200) | `GET /api/breweries` | bonus | 200 |
 | 3. Brewery detail | Existing brewery (200) | `GET /api/breweries/{{breweryId}}` |  | 200 |
 | 3. Brewery detail | Unknown brewery (404) | `GET /api/breweries/{{unknownId}}` |  | 404 |
 | 3. Brewery detail | Malformed id (400) | `GET /api/breweries/abc` |  | 400 |

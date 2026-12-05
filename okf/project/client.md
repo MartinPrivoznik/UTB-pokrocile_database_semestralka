@@ -1,9 +1,9 @@
 ---
 type: Reference
 title: "Beer Catalog client"
-description: "The planned design, screens and API use of the React client."
+description: "The design, screens and API use of the React client."
 tags: [project, client]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:16:39Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:25:50Z" }
 sources:
   - id: agents
     resource: "../../CLAUDE.md"
@@ -13,7 +13,7 @@ sources:
     title: "Client instructions"
 ---
 
-React, TypeScript, Vite, Mantine components and React Router; data is loaded with native `fetch`. Not scaffolded yet. The goal is a small, minimalistic client with little code.[^client]
+React, TypeScript, Vite, Mantine components and React Router; data is loaded with native `fetch`. Implemented in `client/`. The goal is a small, minimalistic client with little code.[^client]
 
 # Layers
 
@@ -28,7 +28,7 @@ ui  -->  hooks  -->  api  -->  domain
 | Screen or action | Behaviour | Requests |
 |---|---|---|
 | Home | Grid of beer cards with brewery names; search field; click a beer for Details; New button | `GET /api/beers`, `GET /api/beers/search`, `GET /api/breweries` |
-| Details | The beer and its brewery; Edit and Delete | `GET /api/beers/{id}`, `GET /api/breweries/{brewery_id}` |
+| Details | The beer and its brewery; Edit and Delete (route `/beers/:id`) | `GET /api/beers/{id}`, `GET /api/breweries/{brewery_id}` |
 | New | Empty form with a brewery selection | `GET /api/breweries`, `POST /api/beers` |
 | Edit | Changes the selected beer | `PUT /api/beers/{id}` |
 | Delete | Asks for confirmation | `DELETE /api/beers/{id}` |
@@ -37,9 +37,11 @@ After add, edit or delete the client returns to Home and reloads the data. API e
 
 A new beer gets its `beer_id` from `crypto.randomUUID()`, so the user does not type a GUID.
 
-`GET /api/breweries` is still to be added to the backend. Forms are validated only by the API. The interface is in English with a light color scheme.[^client]
+Forms are validated only by the API. The interface is in English with a light color scheme.[^client]
 
-During development the client reaches the API through the Vite proxy, so no CORS setup is needed. It will also be possible to run it with Docker Compose together with the backend.
+During development the client reaches the API through the Vite proxy, so no CORS setup is needed. With Docker Compose, nginx serves the built client on port 8080 and forwards `/api` to the backend container.
+
+When editing, the ABV input is required in the browser, because the API keeps the old value of a field that is not sent. When the API is not running, the client says that it is not reachable.
 
 [^agents]: Agent instructions (CLAUDE.md)
 [^client]: Client instructions

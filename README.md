@@ -2,8 +2,6 @@
 
 Semester project for Advanced Database Systems, Tomas Bata University in Zlín.
 
-> Work in progress: the database and backend are ready; the client is not implemented yet.
-
 ## 1. Student and project
 
 | | |
@@ -20,7 +18,7 @@ Web application for browsing and managing beers, searching them by name or descr
 |---|---|
 | Database | MongoDB Atlas |
 | Backend | C#, .NET 10, ASP.NET Core Minimal API, MongoDB .NET Driver, data annotations |
-| Containers | Docker and Docker Compose (backend, optional) |
+| Containers | Docker and Docker Compose (optional); nginx serves the client there |
 | Client | React, Vite, TypeScript, Mantine, React Router |
 | API testing tool | Postman |
 
@@ -87,6 +85,7 @@ db.beers.createIndex({ beer_id: 1 }, { unique: true, name: "beer_id_unique" })
 | GET | `/api/beers` | All beers |
 | GET | `/api/beers/search?query=...` | Text search in beers |
 | GET | `/api/beers/{id}` | One beer by `beer_id` |
+| GET | `/api/breweries` | Bonus: all breweries, for the brewery selection in the client |
 | GET | `/api/breweries/{id}` | One brewery by `brewery_id` |
 | POST | `/api/beers` | Add a beer |
 | PUT | `/api/beers/{id}` | Edit a beer |
@@ -116,46 +115,57 @@ mongosh "$MONGODB_URI" --eval 'db.getSiblingDB("beer_catalog").beers.createIndex
 mongosh "$MONGODB_URI" --eval 'db.getSiblingDB("beer_catalog").beers.createIndex({ beer_id: 1 }, { unique: true, name: "beer_id_unique" })'
 ```
 
-### Backend
+### Configuration
 
-Requires the .NET 10 SDK or Docker. Create the configuration file and put your connection string in it:
+Needed for every way of running the application. Create the configuration file and put your connection string in it:
 
 ```bash
-cd backend
-cp .env.example .env
+cp backend/.env.example backend/.env
 ```
 
 | Variable | Meaning |
 |---|---|
 | `MONGODB_URI` | MongoDB Atlas connection string |
 | `DB_NAME` | Database name, `beer_catalog` |
-| `PORT` | Port of the API, `3000` |
+| `PORT` | Port of the API, `3000` (the client expects this value) |
 
-Then start the API from the `backend` folder, either with the .NET SDK:
+### Whole application with Docker
 
-```bash
-dotnet run --project BeerCatalog.Api
-```
-
-or with Docker Compose, which builds the image and needs no .NET installed:
+Needs only Docker. From the repository root:
 
 ```bash
 docker compose up --build
 ```
 
-Stop it with `Ctrl+C`; `docker compose down` removes the container. The container connects to the same Atlas database, configured by the same `.env` file.
+Open `http://localhost:8080` for the client; the API is on `http://localhost:3000`. Stop it with `Ctrl+C`; `docker compose down` removes the containers.
 
-Either way the API listens on `http://localhost:3000`; try `http://localhost:3000/api/beers`. The solution `BeerCatalog.slnx` can also be opened in an IDE.
+### Without Docker
 
-### Client
+Backend (.NET 10 SDK), from the `backend` folder:
 
-_To be completed once it exists._
+```bash
+dotnet run --project BeerCatalog.Api
+```
+
+The API listens on `http://localhost:3000`; try `http://localhost:3000/api/beers`. The solution `BeerCatalog.slnx` can also be opened in an IDE.
+
+Client (Node.js 22.22 or newer), in a second terminal from the `client` folder:
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`. The development server forwards requests starting with `/api` to the backend.
+
+The backend alone can also run in Docker: `docker compose up --build` from the `backend` folder.
 
 ## Repository structure
 
 ```
 backend/    ASP.NET Core Minimal API
 client/     React client
+docker-compose.yml  starts the backend and the client together
 database/   JSON exports of both collections and indexes.txt
 okf/        Knowledge base in Open Knowledge Format (assignment summary and project notes)
 postman/    Postman collection for testing and demonstrating the API

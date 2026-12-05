@@ -9,7 +9,13 @@ public static class BreweryEndpoints
     {
         var breweries = app.MapGroup("/api/breweries");
 
+        breweries.MapGet("/", GetAll);
         breweries.MapGet("/{id}", GetById);
+    }
+
+    private static async Task<IResult> GetAll(BreweryService service)
+    {
+        return Results.Ok(await service.GetAllAsync());
     }
 
     private static async Task<IResult> GetById(

@@ -3,7 +3,7 @@ type: API Endpoint
 title: "Beer Catalog API"
 description: "The endpoints of the project API with status codes and behaviour."
 tags: [project, api]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:36:10Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:25:50Z" }
 sources:
   - id: readme
     resource: "../../README.md"
@@ -20,6 +20,7 @@ Base URL in development: `http://localhost:3000`. The API is implemented in `bac
 | `GET /api/beers` | All beers | 200, 500 |
 | `GET /api/beers/search?query=` | Text search with `$text`, sorted by `textScore` | 200 (also for `[]`), 400 missing or blank query, 500 |
 | `GET /api/beers/{id}` | One beer by `beer_id` | 200, 404, 500 |
+| `GET /api/breweries` | Bonus: all breweries sorted by name, used by the client | 200, 500 |
 | `GET /api/breweries/{id}` | One brewery by `brewery_id` | 200, 400 non-GUID id, 404, 500 |
 | `POST /api/beers` | Add a beer | 201, 400, 409 duplicate `beer_id`, 500 |
 | `PUT /api/beers/{id}` | Change only the fields sent, never `beer_id` | 200, 400, 404, 500 |

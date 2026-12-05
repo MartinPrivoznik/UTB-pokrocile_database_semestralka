@@ -3,7 +3,7 @@ type: Decision Log
 title: "Project decisions"
 description: "Decisions made by the owner, with reasons where they are known."
 tags: [project, decisions]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:16:39Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:25:50Z" }
 ---
 
 All entries are as of 2026-12-05. A reason is given only where it is known.
@@ -48,3 +48,4 @@ All entries are as of 2026-12-05. A reason is given only where it is known.
 | Client interface in English, light color scheme only, beers shown as a grid of cards | Chosen by the owner |
 | The client runs with the Vite dev server and also in Docker Compose with the backend | Chosen by the owner |
 | The client has its own `client/CLAUDE.md` with its technical information | Proposed by the agent, following the backend |
+| The root `docker-compose.yml` includes the backend's compose file and adds the client served by nginx | Keeps the backend runnable alone; proposed by the agent |

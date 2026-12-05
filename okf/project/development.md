@@ -3,7 +3,7 @@ type: Playbook
 title: "Development setup and conventions"
 description: "Configuration, code style, Git rules and documentation duties."
 tags: [project, development]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:49:57Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:25:50Z" }
 sources:
   - id: backend
     resource: "../../backend/CLAUDE.md"
@@ -55,7 +55,18 @@ docker compose up --build
 
 Compose sets `API_HOST=0.0.0.0` so that the published port reaches the API; outside Docker the API listens on `localhost`.
 
-There is no test project and no client yet.[^agents]
+Client, from `client/` (Node.js 22.22 or newer):[^agents]
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run lint
+```
+
+The whole application, from the repository root: `docker compose up --build` (client on port 8080, API on 3000).
+
+There are no unit tests and no test project.[^agents]
 
 # Code style
 
@@ -68,7 +79,6 @@ UTF-8, LF line endings, final newline; 2-space indentation, 4 spaces for C# and 
 # Rules for agents
 
 - Never commit or push; the owner does that after review.[^agents]
-- Do not create the React project until asked.
 - Keep `CLAUDE.md`, `README.md`, this knowledge base and the Postman collection current.
 - Nothing in the repository links to or mentions files outside it.
 - No secrets, course materials, personal contacts or other students' data.

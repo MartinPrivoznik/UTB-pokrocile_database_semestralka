@@ -6,6 +6,14 @@ namespace BeerCatalog.Api.Services;
 
 public class BreweryService(MongoContext context)
 {
+    public async Task<List<Brewery>> GetAllAsync()
+    {
+        return await context.Breweries
+            .Find(Builders<Brewery>.Filter.Empty)
+            .SortBy(brewery => brewery.Name)
+            .ToListAsync();
+    }
+
     // Returns null when there is no brewery with this id.
     public async Task<Brewery?> GetByIdAsync(string breweryId)
     {
