@@ -2,6 +2,8 @@
 
 ## 2026-12-05
 
+* Checked that the backend starts with the launch profile and with Docker Compose: [progress](project/progress.md) and [technology stack](project/tech-stack.md).
+
 * Added Docker files for the backend: [architecture](project/architecture.md), [technology stack](project/tech-stack.md), [development](project/development.md), [decisions](project/decisions.md) and [progress](project/progress.md).
 
 * Moved the endpoints into an `Endpoints` folder: [architecture](project/architecture.md) and [decisions](project/decisions.md).

@@ -3,7 +3,7 @@ type: Reference
 title: "Technology stack"
 description: "Technologies and tools used in the project, with the versions that are fixed so far."
 tags: [project, technology]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:49:57Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:08:06Z" }
 sources:
   - id: backend
     resource: "../../backend/CLAUDE.md"
@@ -46,6 +46,7 @@ Checked on 2026-12-05. These are not requirements of the project.
 | mongosh | 2.14.3 | Database work, text index |
 | mongoexport / mongoimport | 100.16.1 | JSON export and import |
 | Postman | 12.39.6 | API testing |
+| Docker Desktop (Docker / Compose) | 29.10.1 / 5.8.1 | Running the backend in a container |
 
 # Knowledge and agent tooling
 

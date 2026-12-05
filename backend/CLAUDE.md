@@ -4,7 +4,7 @@ Technical instructions for the backend of Beer Catalog. Repository-wide rules (G
 
 ## Current state
 
-The backend is implemented: the seven endpoints and the bonus `GET /api/beers/{id}/full`. All requests of the Postman collection returned the expected status on 2026-12-05.
+The backend is implemented: the seven endpoints and the bonus `GET /api/beers/{id}/full`. All requests of the Postman collection returned the expected status on 2026-12-05, both with `dotnet run` (launch profile) and with Docker Compose.
 
 ## Stack
 
