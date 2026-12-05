@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: c57f8f94-8824-4e58-8dad-d443ca7183e3
+
+localResources:
+  collections:
+    - ../Beer Catalog API

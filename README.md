@@ -21,7 +21,7 @@ Web application for browsing and managing beers, searching them by name or descr
 | Database | MongoDB Atlas |
 | Backend | C#, .NET 10, ASP.NET Core Minimal API, MongoDB .NET Driver |
 | Client | React, Vite, TypeScript, Tailwind CSS |
-| API testing tool | _to be decided_ |
+| API testing tool | Postman |
 
 ## 3. Data model
 
@@ -83,6 +83,14 @@ The search endpoint `GET /api/beers/search?query=...` runs this query with the u
 | PUT | `/api/beers/{id}` | Edit a beer |
 | DELETE | `/api/beers/{id}` | Delete a beer |
 
+### Testing with Postman
+
+1. In Postman choose **Import** and select `postman/beer-catalog.postman_collection.json`.
+2. Start the API. The collection variable `baseUrl` defaults to `http://localhost:3000`.
+3. Send single requests, or run the whole collection in order with the Collection Runner.
+
+The collection covers every endpoint with successful and error requests (400, 404, 409) and checks the returned status code. It creates a temporary beer `B99` and deletes it again.
+
 ## 6. How to run
 
 _To be completed once the backend and client exist._
@@ -93,4 +101,5 @@ _To be completed once the backend and client exist._
 backend/    ASP.NET Core Minimal API
 client/     React client
 database/   JSON exports of both collections and indexes.txt
+postman/    Postman collection for testing and demonstrating the API
 ```

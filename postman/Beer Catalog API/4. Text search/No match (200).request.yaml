@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/beers/search?query=xyzabc"
+method: GET
+queryParams:
+  query: xyzabc
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Result is an empty array", () => pm.expect(pm.response.json()).to.eql([]));
+    language: text/javascript
+order: 2000

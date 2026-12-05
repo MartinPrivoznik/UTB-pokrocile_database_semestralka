@@ -6,13 +6,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Agents never commit and never push.** The owner does both personally, after reviewing the changes. This includes subagents, and any command or skill that would commit, push or open a pull request. Leave finished work uncommitted and summarize what changed.
 
-## Keeping documentation current
+## Keeping documentation and the Postman collection current
 
-Updating `CLAUDE.md` and `README.md` is part of every task. Do it in the same task as the change, without being asked; a task is not finished while either file is out of date.
+Updating `CLAUDE.md`, `README.md` and the Postman collection is part of every task. Do it in the same task as the change, without being asked; a task is not finished while any of them is out of date.
 
 - `CLAUDE.md` (this file, for agents): current state, commands (build, run, lint, test, single test), architecture, conventions, decisions made by the owner and pitfalls discovered along the way. Remove what no longer applies instead of only appending.
 - `README.md` (for the reader of the submission): technology stack, data model, text index, endpoints, how to run and repository structure. Keep the six numbered sections, and replace placeholders and the work-in-progress note once they are no longer true.
-- When a change affects neither file, leave them as they are. In the final summary, say which of the two were updated.
+- `postman/beer-catalog.postman_collection.json`: every endpoint with its success and error requests. Add, change or remove requests and their status tests along with the API (rules under "API testing: Postman").
+- When a change affects none of them, leave them as they are. In the final summary, say which were updated.
 
 ## Project
 
@@ -22,7 +23,7 @@ This repository is public and is also the submitted work. Never add secrets, cou
 
 ## Current state
 
-Only the skeleton exists: `backend/`, `client/` and `database/` hold placeholders, and neither project is scaffolded. **Do not create the .NET or React project until asked.** Remove a folder's `.gitkeep` once it has real content.
+Only the skeleton and the Postman collection exist: `backend/`, `client/` and `database/` hold placeholders, and neither project is scaffolded. **Do not create the .NET or React project until asked.** Remove a folder's `.gitkeep` once it has real content.
 
 ## Architecture
 
@@ -52,6 +53,17 @@ Exactly two collections, at least 5 documents each, and one text index (`beers`:
 - Documents are addressed by `beer_id` / `brewery_id`, not `_id`.
 - POST and PUT also verify that the referenced brewery exists.
 
+## API testing: Postman
+
+The API is tested and demonstrated at the defense with Postman. `postman/beer-catalog.postman_collection.json` (format v2.1, variable `baseUrl`) has success and error requests for every endpoint, each asserting its status code.
+
+- Changes to endpoints, URLs, parameters, request or response bodies, validation, status codes, seed data or `PORT` all require a matching change here.
+- Edit the JSON file directly, keep it importable (valid JSON, format v2.1), and keep the "Testing with Postman" part of `README.md` accurate.
+- When the backend can be run, check the changed requests against it. If you could not, say so in the summary.
+- The requests expect this from the seed data: beer `B01` and brewery `101` exist; beers `B98`, `B99`, `B999` and brewery `999` do not; `hoppy` matches at least one beer and `xyzabc` none.
+- Folders run in order: `B99` is created, edited and deleted, so a full run leaves the data unchanged. Keep it that way.
+- The PUT 400 case sends a negative `abv`, so validation must reject it.
+
 ## ASP.NET Core pitfalls
 
 - An `{id:int}` route constraint turns `/api/breweries/abc` into 404. Take the id as `string` and parse it to return 400.
@@ -67,4 +79,4 @@ Exactly two collections, at least 5 documents each, and one text index (`beers`:
 
 ## Commands
 
-No build, run or test commands exist yet.
+No build, run or test commands exist yet. API tests are run from Postman (Collection Runner) against the running backend.

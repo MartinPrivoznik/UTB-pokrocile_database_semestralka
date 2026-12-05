@@ -1,0 +1,4 @@
+$kind: collection
+description: "Requests for all API endpoints with success and error cases. Run the folders in order: B99 is created, edited and deleted again, so the seed data stays unchanged."
+variables:
+  baseUrl: http://localhost:3000

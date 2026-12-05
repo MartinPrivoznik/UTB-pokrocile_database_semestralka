@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/beers"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "beer_id": "B99",
+      "name": "Test Beer",
+      "style": "Lager",
+      "abv": 4.5,
+      "brewery_id": 101,
+      "description": "Temporary beer created from Postman."
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("Status is 201", () => pm.response.to.have.status(201));
+    language: text/javascript
+order: 1000
