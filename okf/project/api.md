@@ -3,7 +3,7 @@ type: API Endpoint
 title: "Beer Catalog API"
 description: "The endpoints of the project API with status codes and behaviour."
 tags: [project, api]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:25:35Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:30:09Z" }
 sources:
   - id: readme
     resource: "../../README.md"
@@ -27,7 +27,7 @@ Base URL in development: `http://localhost:3000`. The API is not implemented yet
 
 # Rules
 
-- Errors are JSON: `{ "error": "..." }` or `{ "errors": ["..."] }`.[^agents]
+- Errors use the standard .NET Problem Details format, not the shape of the assignment example: validation errors have `title` and `errors` (field name → list of messages); other errors have `title`, `status` and possibly `detail`.[^agents]
 - POST and PUT verify that the referenced brewery exists; an unknown brewery is 400.
 - A negative `abv` must be rejected.
 - A duplicate `beer_id` is detected by the unique index and answered with 409.

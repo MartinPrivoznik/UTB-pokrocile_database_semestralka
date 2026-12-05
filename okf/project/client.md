@@ -3,7 +3,7 @@ type: Reference
 title: "Beer Catalog client"
 description: "The planned screens of the React client and how they use the API."
 tags: [project, client]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:07:50Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:30:09Z" }
 sources:
   - id: agents
     resource: "../../CLAUDE.md"
@@ -20,7 +20,7 @@ React, TypeScript, Vite and Tailwind CSS. Not scaffolded yet.[^agents]
 | Edit | Changes the selected beer | `PUT /api/beers/{id}` |
 | Delete | Asks for confirmation | `DELETE /api/beers/{id}` |
 
-After add, edit or delete the client returns to Home and reloads the data. API errors are shown on screen.[^agents]
+After add, edit or delete the client returns to Home and reloads the data. API errors are shown on screen. The API answers errors as .NET Problem Details, so the client shows every message in `errors` if present, otherwise `detail`, otherwise `title`, without depending on the exact keys in `errors`.[^agents]
 
 A new beer gets its `beer_id` from `crypto.randomUUID()`, so the user does not type a GUID.
 

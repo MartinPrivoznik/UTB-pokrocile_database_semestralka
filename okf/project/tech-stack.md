@@ -3,7 +3,7 @@ type: Reference
 title: "Technology stack"
 description: "Technologies and tools used in the project, with the versions that are fixed so far."
 tags: [project, technology]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:25:35Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:30:09Z" }
 sources:
   - id: backend
     resource: "../../backend/CLAUDE.md"
@@ -25,7 +25,8 @@ sources:
 | API framework | ASP.NET Core Minimal API | part of .NET 10 |
 | Database driver | MongoDB .NET Driver (`MongoDB.Driver`), no ORM or ODM | 3.14.1 planned[^backend] |
 | `.env` loading | `DotNetEnv` | 3.2.0 planned |
-| Validation | Data annotations | part of .NET 10 |
+| Validation | Data annotations with built-in Minimal API validation (`AddValidation()`) | part of .NET 10 |
+| Error responses | Problem Details | part of .NET 10 |
 | Client | React with TypeScript | not chosen yet |
 | Client build tool | Vite | not chosen yet |
 | Styling | Tailwind CSS | not chosen yet |

@@ -3,7 +3,7 @@ type: Playbook
 title: "Technical pitfalls"
 description: "Known traps in ASP.NET Core and MongoDB for this project."
 tags: [project, troubleshooting]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:25:35Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:30:09Z" }
 sources:
   - id: agents
     resource: "../../CLAUDE.md"
@@ -17,10 +17,10 @@ These are expected traps; the search behaviour was observed on the seed data.
 | `{id:guid}` route constraint | `/api/breweries/abc` answers 404 instead of 400 | Take the id as `string` and use `Guid.TryParse` |
 | GUIDs stored as text | An upper-case GUID matches nothing | Query with the parsed `Guid.ToString()`, which is lowercase |
 | `UUID().toString()` in `mongosh` | Returns unreadable bytes, not the GUID text | Use `crypto.randomUUID()` |
-| Framework binding failures (bad JSON, wrong type, missing query parameter) | Default 400 without the project's JSON error shape | Bind nullable values and validate in the handler |
+| Framework binding failures (bad JSON, wrong type, missing query parameter) | Default 400 without a message naming the field | Bind nullable values and annotate them; enable Problem Details and status code pages |
 | snake_case field names | C# property names do not match BSON or JSON | Map both explicitly |
 | `[RegularExpression]` annotation | Accepts an empty string | Use a custom attribute for "not blank when sent" |
-| Built-in Minimal API validation | Returns `errors` as an object keyed by property name | Run the annotations with `Validator.TryValidateObject` and build the list |
+| Validation errors in Problem Details | `errors` is an object keyed by field, not a list | The client collects the messages from all keys |
 | Fresh database without the unique index | Duplicate `beer_id`s are accepted | Create the indexes from `database/indexes.txt` |
 | `.env` files | .NET does not load them by itself | Load the file or set environment variables |
 | MongoDB text index | No Czech stemming | Keep styles and descriptions in English |

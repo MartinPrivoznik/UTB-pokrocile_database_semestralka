@@ -107,7 +107,7 @@ Validation decided by the owner: `beer_id`, `name`, `abv` (number 0–70) and `b
 | `PUT /api/beers/{id}` (changes only the fields sent, never `beer_id`) | 200, 400, 404, 500                                   |
 | `DELETE /api/beers/{id}`                                              | 200, 404, 500                                        |
 
-- Errors are JSON: `{ "error": "..." }` or `{ "errors": ["..."] }`.
+- Errors use the standard .NET Problem Details format: validation errors carry `errors` (field name → list of messages), other errors `title` and possibly `detail`.
 - Documents are addressed by `beer_id` / `brewery_id`, not `_id`.
 - POST rejects a `beer_id` or `brewery_id` that is not a GUID with 400. A non-GUID beer id in a URL is simply not found (404).
 - POST and PUT also verify that the referenced brewery exists.
@@ -128,7 +128,7 @@ The API is tested and demonstrated at the defense with Postman. `postman/Beer Ca
 - Home: loads all beers, search field calling the search endpoint, click a beer for Details, New button.
 - Details: the beer plus its brewery (two requests, linked by `brewery_id`), Edit and Delete with confirmation.
 - New opens an empty form. After add, edit or delete, return to Home and reload the data.
-- API errors are shown on screen.
+- API errors are shown on screen. The client adapts to Problem Details: show every message in `errors` if present, otherwise `detail`, otherwise `title`; do not depend on the exact key names in `errors`.
 
 ## Commands
 
