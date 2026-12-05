@@ -6,6 +6,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Agents never commit and never push.** The owner does both personally, after reviewing the changes. This includes subagents, and any command or skill that would commit, push or open a pull request. Leave finished work uncommitted and summarize what changed.
 
+## Keeping documentation current
+
+Updating `CLAUDE.md` and `README.md` is part of every task. Do it in the same task as the change, without being asked; a task is not finished while either file is out of date.
+
+- `CLAUDE.md` (this file, for agents): current state, commands (build, run, lint, test, single test), architecture, conventions, decisions made by the owner and pitfalls discovered along the way. Remove what no longer applies instead of only appending.
+- `README.md` (for the reader of the submission): technology stack, data model, text index, endpoints, how to run and repository structure. Keep the six numbered sections, and replace placeholders and the work-in-progress note once they are no longer true.
+- When a change affects neither file, leave them as they are. In the final summary, say which of the two were updated.
+
 ## Project
 
 Beer Catalog: semester project for Advanced Database Systems (UTB Zlín). The owner communicates in Czech; code, comments and README are in English. The code has to be explained line by line at the defense, so prefer simple, readable code over abstractions.
@@ -24,7 +32,7 @@ React client → REST API (ASP.NET Core Minimal API) → MongoDB Atlas. The clie
 - `client/`: React, Vite, TypeScript, Tailwind CSS.
 - `database/`: `beers.json`, `breweries.json` (JSON array exports) and `indexes.txt` with the `createIndex` command.
 
-The data model, text index and endpoint list are defined in `README.md` (sections 3–5). Keep README and code consistent: its six numbered sections are required by the assignment, and "How to run" must work from a fresh clone.
+The data model, text index and endpoint list are defined in `README.md` (sections 3–5). The six numbered README sections are required by the assignment, and "How to run" must work from a fresh clone.
 
 ## API contract
 
@@ -59,4 +67,4 @@ Exactly two collections, at least 5 documents each, and one text index (`beers`:
 
 ## Commands
 
-No build, run or test commands exist yet; add them here after scaffolding.
+No build, run or test commands exist yet.
