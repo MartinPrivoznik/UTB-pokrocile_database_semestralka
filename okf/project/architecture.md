@@ -1,0 +1,30 @@
+---
+type: Reference
+title: "Architecture"
+description: "How the client, API and database fit together and what each folder is responsible for."
+tags: [project, architecture]
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T14:53:03Z" }
+sources:
+  - id: agents
+    resource: "../../CLAUDE.md"
+    title: "Agent instructions (CLAUDE.md)"
+---
+
+```
+React client  --HTTP/JSON-->  ASP.NET Core Minimal API  --MongoDB .NET Driver-->  MongoDB Atlas
+```
+
+The client never talks to MongoDB; every database operation goes through the API.[^agents]
+
+| Component | Responsibility |
+|---|---|
+| `backend/` | The seven endpoints, input validation, status codes, database access, configuration from `backend/.env` |
+| `client/` | Home and Details screens, forms, displaying API errors |
+| `database/` | Exported data of both collections and the text index command |
+| `postman/` | Executable description of the expected API behaviour |
+
+Code has to be explained line by line at the defense, so simple, readable code is preferred over abstractions.[^agents]
+
+See [API](api.md), [client](client.md) and [data model](data-model.md). No backend or client code exists yet ([progress](progress.md)).
+
+[^agents]: Agent instructions (CLAUDE.md)

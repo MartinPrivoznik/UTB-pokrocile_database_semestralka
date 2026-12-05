@@ -1,0 +1,61 @@
+---
+type: Playbook
+title: "Development setup and conventions"
+description: "Configuration, code style, Git rules and documentation duties."
+tags: [project, development]
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T14:53:03Z" }
+sources:
+  - id: agents
+    resource: "../../CLAUDE.md"
+    title: "Agent instructions (CLAUDE.md)"
+  - id: env
+    resource: "../../backend/.env.example"
+    title: "Environment variable template"
+  - id: editorconfig
+    resource: "../../.editorconfig"
+    title: "Editor configuration"
+  - id: gitignore
+    resource: "../../.gitignore"
+    title: "Git ignore rules"
+  - id: sdk
+    resource: "../../backend/global.json"
+    title: ".NET SDK pin"
+---
+
+# Configuration
+
+`backend/.env` (never committed) with the variables listed in `backend/.env.example`:[^env]
+
+| Variable | Meaning |
+|---|---|
+| `MONGODB_URI` | Atlas connection string, secret |
+| `DB_NAME` | Database name |
+| `PORT` | API port, 3000 |
+
+.NET does not load `.env` files by itself.[^agents] The database name is not decided yet. Atlas setup steps are in [setup and troubleshooting](../assignment/setup.md).
+
+# Commands
+
+No build, run or test commands exist yet.[^agents]
+
+# Code style
+
+UTF-8, LF line endings, final newline; 2-space indentation, 4 spaces for C# and project files.[^editorconfig] Code, comments and README are in English.[^agents]
+
+# Not versioned
+
+`.env` files, `bin/`, `obj/`, `node_modules/`, build output, IDE settings, ZIP archives and personal agent settings.[^gitignore]
+
+# Rules for agents
+
+- Never commit or push; the owner does that after review.[^agents]
+- Do not create the .NET or React project until asked.
+- Keep `CLAUDE.md`, `README.md`, this knowledge base and the Postman collection current.
+- Nothing in the repository links to or mentions files outside it.
+- No secrets, course materials, personal contacts or other students' data.
+
+[^agents]: Agent instructions (CLAUDE.md)
+[^env]: Environment variable template
+[^editorconfig]: Editor configuration
+[^gitignore]: Git ignore rules
+[^sdk]: .NET SDK pin

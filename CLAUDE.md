@@ -26,6 +26,24 @@ Updating `CLAUDE.md`, `README.md`, the OKF bundle and the Postman collection is 
 
 **Look there for information about the assignment:** [okf/assignment/](okf/assignment/index.md). It describes the whole assignment on its own.
 
+**Project knowledge** is in [okf/project/](okf/project/index.md). When a fact changes there, in `README.md` or in this file, update all places that state it; tick off [progress.md](okf/project/progress.md) and add to [decisions.md](okf/project/decisions.md) as you go.
+
+| Project topic | File |
+|---|---|
+| Beer Catalog overview | [overview.md](okf/project/overview.md) |
+| Technology stack | [tech-stack.md](okf/project/tech-stack.md) |
+| Architecture | [architecture.md](okf/project/architecture.md) |
+| Data model | [data-model.md](okf/project/data-model.md) |
+| Beer Catalog API | [api.md](okf/project/api.md) |
+| Beer Catalog client | [client.md](okf/project/client.md) |
+| Development setup and conventions | [development.md](okf/project/development.md) |
+| Postman collection | [postman.md](okf/project/postman.md) |
+| Technical pitfalls | [pitfalls.md](okf/project/pitfalls.md) |
+| Project decisions | [decisions.md](okf/project/decisions.md) |
+| Progress and next steps | [progress.md](okf/project/progress.md) |
+
+Assignment:
+
 | Question | File |
 |---|---|
 | What must be built; final checklist | [overview.md](okf/assignment/overview.md) |

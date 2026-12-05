@@ -1,0 +1,49 @@
+---
+type: Reference
+title: "Technology stack"
+description: "Technologies and tools used in the project, with the versions that are fixed so far."
+tags: [project, technology]
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T14:53:03Z" }
+sources:
+  - id: readme
+    resource: "../../README.md"
+    title: "README"
+  - id: sdk
+    resource: "../../backend/global.json"
+    title: ".NET SDK pin"
+---
+
+# Application
+
+| Part | Technology | Version |
+|---|---|---|
+| Database | MongoDB Atlas | cluster version not recorded |
+| Backend language and runtime | C#, .NET | .NET 10 (`net10.0`); SDK pinned to 10.0.100 with `rollForward: latestFeature`[^sdk] |
+| API framework | ASP.NET Core Minimal API | part of .NET 10 |
+| Database driver | MongoDB .NET Driver (`MongoDB.Driver`) | not chosen yet |
+| Client | React with TypeScript | not chosen yet |
+| Client build tool | Vite | not chosen yet |
+| Styling | Tailwind CSS | not chosen yet |
+| API testing and demonstration | Postman | desktop app |
+
+[^readme]
+
+# Tools on the owner's machine
+
+Checked on 2026-12-05. These are not requirements of the project.
+
+| Tool | Version | Used for |
+|---|---|---|
+| .NET SDK | 10.0.404 (Homebrew `dotnet@10`, keg-only; the plain `dotnet` command is 11) | Backend |
+| Node.js / npm | 26.14.0 / 11.21.3 | Client |
+| mongosh | 2.14.3 | Database work, text index |
+| mongoexport / mongoimport | 100.16.1 | JSON export and import |
+| Postman | 12.39.6 | API testing |
+
+# Knowledge and agent tooling
+
+- This knowledge base follows Open Knowledge Format v0.3.
+- Agents use the `okf` and `postman` plugins when available.
+
+[^readme]: README
+[^sdk]: .NET SDK pin
