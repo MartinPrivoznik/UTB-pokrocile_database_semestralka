@@ -131,13 +131,13 @@ cp backend/.env.example backend/.env
 
 ### Whole application with Docker
 
-Needs only Docker. From the repository root:
+Needs only Docker (Docker Compose 2.24 or newer). From the repository root:
 
 ```bash
 docker compose up --build
 ```
 
-Open `http://localhost:8080` for the client; the API is on `http://localhost:3000`. Stop it with `Ctrl+C`; `docker compose down` removes the containers.
+Open `http://localhost:3000`. The client is served there and forwards `/api` to the backend container, so the API is on the same address (for example `http://localhost:3000/api/beers`, also used by Postman). Stop it with `Ctrl+C`; `docker compose down` removes the containers.
 
 ### Without Docker
 
@@ -165,7 +165,7 @@ The backend alone can also run in Docker: `docker compose up --build` from the `
 ```
 backend/    ASP.NET Core Minimal API
 client/     React client
-docker-compose.yml  starts the backend and the client together
+docker-compose.yml  starts the whole application from the compose files of backend/ and client/
 database/   JSON exports of both collections and indexes.txt
 okf/        Knowledge base in Open Knowledge Format (assignment summary and project notes)
 postman/    Postman collection for testing and demonstrating the API

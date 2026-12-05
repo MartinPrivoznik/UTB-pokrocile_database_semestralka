@@ -3,7 +3,7 @@ type: Playbook
 title: "Development setup and conventions"
 description: "Configuration, code style, Git rules and documentation duties."
 tags: [project, development]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:25:50Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:29:31Z" }
 sources:
   - id: backend
     resource: "../../backend/CLAUDE.md"
@@ -64,7 +64,7 @@ npm run build
 npm run lint
 ```
 
-The whole application, from the repository root: `docker compose up --build` (client on port 8080, API on 3000).
+The whole application, from the repository root: `docker compose up --build` (application on `http://localhost:3000`, with the API under `/api` on the same address).
 
 There are no unit tests and no test project.[^agents]
 

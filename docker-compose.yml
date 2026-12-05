@@ -1,13 +1,16 @@
-# The whole application: docker compose up --build
+# The whole application on http://localhost:3000: docker compose up --build
 include:
-  # The backend service "api"; it can still be started alone from the backend folder.
-  - backend/docker-compose.yml
+  # The client service "client".
+  - client/docker-compose.yml
 
 services:
-  client:
-    build: ./client
-    ports:
-      # Published only on this computer.
-      - "127.0.0.1:8080:8080"
-    depends_on:
-      - api
+  # The backend service is taken from the backend's compose file and changed for the whole application.
+  api:
+    extends:
+      file: backend/docker-compose.yml
+      service: api
+    environment:
+      # The client's nginx forwards /api to api:3000.
+      PORT: 3000
+    # Not published: port 3000 of this computer belongs to the client, which reaches the API inside Docker.
+    ports: !reset []

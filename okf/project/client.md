@@ -3,7 +3,7 @@ type: Reference
 title: "Beer Catalog client"
 description: "The design, screens and API use of the React client."
 tags: [project, client]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:25:50Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:29:31Z" }
 sources:
   - id: agents
     resource: "../../CLAUDE.md"
@@ -39,7 +39,7 @@ A new beer gets its `beer_id` from `crypto.randomUUID()`, so the user does not t
 
 Forms are validated only by the API. The interface is in English with a light color scheme.[^client]
 
-During development the client reaches the API through the Vite proxy, so no CORS setup is needed. With Docker Compose, nginx serves the built client on port 8080 and forwards `/api` to the backend container.
+During development the client reaches the API through the Vite proxy, so no CORS setup is needed. With Docker Compose, nginx serves the built client on port 3000 and forwards `/api` to the backend container.
 
 When editing, the ABV input is required in the browser, because the API keeps the old value of a field that is not sent. When the API is not running, the client says that it is not reachable.
 

@@ -3,7 +3,7 @@ type: Reference
 title: "Architecture"
 description: "How the client, API and database fit together and what each folder is responsible for."
 tags: [project, architecture]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:25:50Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:31:37Z" }
 sources:
   - id: backend
     resource: "../../backend/CLAUDE.md"
@@ -38,7 +38,7 @@ One project in `backend/BeerCatalog.Api/` with a `backend/BeerCatalog.slnx` solu
 
 # Containers
 
-The backend can also run in Docker: `backend/Dockerfile` builds it and `backend/docker-compose.yml` starts the service `api`. The `docker-compose.yml` in the repository root includes that file and adds the service `client` (built by `client/Dockerfile`, served by nginx, which forwards `/api` to `api`). There is no database container; it connects to the same Atlas database as development, configured by `backend/.env`. Ports are published on the local computer only.[^backend]
+The backend can also run in Docker: `backend/Dockerfile` builds it and `backend/docker-compose.yml` starts the service `api`. `client/docker-compose.yml` defines the service `client` (built by `client/Dockerfile`, served by nginx, which forwards `/api` to `api`). The only `docker-compose.yml` in the repository root includes the client's file and takes the `api` service from the backend's file with `extends`, removing its published port there (`include` cannot change an imported service without a second file). The whole application is then on `http://localhost:3000`. There is no database container; it connects to the same Atlas database as development, configured by `backend/.env`. Ports are published on the local computer only.[^backend]
 
 # Client layers
 

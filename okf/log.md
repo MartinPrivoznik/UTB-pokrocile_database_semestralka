@@ -2,6 +2,10 @@
 
 ## 2026-12-05
 
+* Merged the root compose setup into one file: [architecture](project/architecture.md) and [decisions](project/decisions.md).
+
+* The whole application now runs on port 3000 from nested compose files: [architecture](project/architecture.md), [development](project/development.md), [client](project/client.md), [pitfalls](project/pitfalls.md), [decisions](project/decisions.md) and [progress](project/progress.md).
+
 * Implemented the client, the brewery list endpoint and Docker for the whole application: [client](project/client.md), [API](project/api.md), [architecture](project/architecture.md), [technology stack](project/tech-stack.md), [development](project/development.md), [Postman collection](project/postman.md), [pitfalls](project/pitfalls.md), [decisions](project/decisions.md) and [progress](project/progress.md).
 
 * Recorded the client design (Mantine instead of Tailwind CSS, layers, new brewery list endpoint): [client](project/client.md), [technology stack](project/tech-stack.md), [architecture](project/architecture.md), [decisions](project/decisions.md) and [progress](project/progress.md).

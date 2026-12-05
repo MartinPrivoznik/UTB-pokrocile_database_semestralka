@@ -86,7 +86,7 @@ React client → REST API (ASP.NET Core Minimal API) → MongoDB Atlas. The clie
 - `backend/`: .NET 10 Minimal API with `MongoDB.Driver`; endpoints in `Endpoints/` call services, which use the driver directly. Details in [backend/CLAUDE.md](backend/CLAUDE.md).
 - `client/`: React, Vite, TypeScript, Mantine, React Router; layers `ui` → `hooks` → `api` → `domain`. Details in [client/CLAUDE.md](client/CLAUDE.md).
 - `database/`: `beers.json`, `breweries.json` (JSON array exports) and `indexes.txt` with the `createIndex` command.
-- `docker-compose.yml` (root): includes `backend/docker-compose.yml` and adds the client.
+- `docker-compose.yml` (the only compose file in the root): includes `client/docker-compose.yml` and takes `api` from `backend/docker-compose.yml` with `extends`, removing its published port and setting `PORT=3000`. Define services in the nested files.
 
 The data model, text index and endpoint list are defined in `README.md` (sections 3–5). The six numbered README sections are required by the assignment, and "How to run" must work from a fresh clone.
 
@@ -139,7 +139,7 @@ Backend (from `backend/`, needs the .NET 10 SDK and `backend/.env`): `dotnet bui
 
 Client (from `client/`): `npm install`, `npm run dev` (port 5173, needs the backend on 3000), `npm run build` (includes the type check), `npm run lint`. There are no unit tests.
 
-Whole application (from the repository root): `docker compose up --build` (client on 8080, API on 3000).
+Whole application (from the repository root): `docker compose up --build` on `http://localhost:3000` (client, with `/api` forwarded to the backend). Do not run plain `docker compose config` there or in `backend/`: it prints the secrets of `backend/.env`; use `--quiet` or `--services`.
 
 After data changes in Atlas, re-export both collections (`MONGODB_URI` set):
 

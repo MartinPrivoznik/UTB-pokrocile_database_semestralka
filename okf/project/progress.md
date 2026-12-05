@@ -3,7 +3,7 @@ type: Status
 title: "Progress and next steps"
 description: "What is done, what remains and which questions are open."
 tags: [project, status]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:25:50Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:29:31Z" }
 sources:
   - id: agents
     resource: "../../CLAUDE.md"
@@ -29,7 +29,7 @@ State as of 2026-12-05.
 - `Dockerfile` and `docker-compose.yml` for the backend. On 2026-12-05 the API started both with the launch profile (`dotnet run`) and with Docker Compose, and all 20 Postman requests, replayed by a script, returned the expected status in both.
 - `GET /api/breweries` added; the Postman collection has 21 requests, all with the expected status when replayed by a script on 2026-12-05.
 - Client with Home, Details, New, Edit and Delete. A browser walkthrough with headless Chrome passed against the Vite server and against Docker Compose on 2026-12-05.
-- Client and backend together in Docker Compose.
+- Client and backend together in Docker Compose on `http://localhost:3000`, through nested compose files. On 2026-12-05 the browser walkthrough and all 21 Postman requests, replayed by a script, passed there.
 - Exports and `indexes.txt` in `database/` (re-export after later data changes; import into a fresh cluster not yet tested).
 
 # Remaining

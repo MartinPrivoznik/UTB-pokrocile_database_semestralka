@@ -64,7 +64,7 @@ backend/
 ## Docker
 
 - `Dockerfile`: multi-stage build (SDK image publishes, ASP.NET Core runtime image runs as the unprivileged `$APP_UID` user). The build context is `backend/`.
-- `docker-compose.yml` (also included by `../docker-compose.yml`, which adds the client): one service `api`; there is no database container, it uses the same Atlas database as development. `env_file: .env` passes the configuration; `API_HOST=0.0.0.0` makes the API reachable from outside the container; the port is published on `127.0.0.1:${PORT}` only.
+- `docker-compose.yml` (also used by `../docker-compose.yml` through `extends`, which removes the published port and sets `PORT=3000`): one service `api`; there is no database container, it uses the same Atlas database as development. `env_file: .env` passes the configuration; `API_HOST=0.0.0.0` makes the API reachable from outside the container; the port is published on `127.0.0.1:${PORT}` only.
 - `.dockerignore` keeps `.env` out of the image, and the host's `bin`/`obj` out of the build. There is no `.env` file in the container; `DotNetEnv` does nothing then.
 - `API_HOST` (default `localhost`) is set only by Compose; it does not belong in `.env`.
 - The container runs in the Production environment.

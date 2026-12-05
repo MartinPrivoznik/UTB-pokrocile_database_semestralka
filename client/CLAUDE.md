@@ -78,13 +78,14 @@ npm run build    # type check and production build into dist/
 npm run lint     # oxlint
 ```
 
-- Docker: `Dockerfile` (Node build stage, unprivileged nginx on 8080) and `nginx.conf` (forwards `/api` to the `api` service, serves `index.html` for unknown paths). `../docker-compose.yml` includes the backend's compose file and adds the service `client`, published on `127.0.0.1:8080`.
-- The proxy targets in `vite.config.ts` and `nginx.conf` are fixed to port 3000; change them together with `PORT`.
+- Docker: `Dockerfile` (Node build stage, unprivileged nginx on 8080) and `nginx.conf` (forwards `/api` to the `api` service, serves `index.html` for unknown paths). `docker-compose.yml` here defines the service `client`, published on `127.0.0.1:3000`; `../docker-compose.yml` includes it and adds the backend. Started alone, it serves the pages but has no API.
+- nginx looks the name `api` up per request (`resolver` and a variable in `proxy_pass`), otherwise it would not start without the backend.
+- The proxy target in `vite.config.ts` is fixed to port 3000; change it together with `PORT`. In the whole Docker application `PORT` is forced to 3000.
 
 ## Pitfalls
 
 - `useLoad` runs again when the `load` function changes, so wrap it in `useCallback` or pass a module-level function; an inline function would load forever.
 - Mantine's `NumberInput` gives a string while the value is empty or unfinished (`""`, `"5.0"`); convert before sending.
 - Do not set `min` or `max` on the ABV input: Mantine would silently correct the value and the API message would never appear.
-- `depends_on` does not wait until the API has connected to Atlas; a page opened in the first moment shows "not reachable" and works after a reload.
+- The client starts before the API has connected to Atlas; a page opened in the first moments shows "not reachable" and works after a reload.
 - The build warns that the JavaScript chunk is slightly over 500 kB (mostly Mantine); this is expected.
