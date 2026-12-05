@@ -3,7 +3,7 @@ type: Reference
 title: "Data model"
 description: "The beers and breweries collections, their relationship, the text index and the data the tests expect."
 tags: [project, mongodb]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:11:53Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:25:35Z" }
 sources:
   - id: readme
     resource: "../../README.md"
@@ -45,6 +45,14 @@ On `beers`, fields `name` and `description`.[^readme]
 db.beers.createIndex({ name: "text", description: "text" })
 db.beers.find({ $text: { $search: "hoppy" } }, { score: { $meta: "textScore" } })
   .sort({ score: { $meta: "textScore" } })
+```
+
+# Unique index
+
+`beer_id_unique` on `beers.beer_id` rejects a second beer with the same id; a duplicate insert fails with MongoDB error 11000.
+
+```js
+db.beers.createIndex({ beer_id: 1 }, { unique: true, name: "beer_id_unique" })
 ```
 
 # Seed data

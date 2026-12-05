@@ -1,2 +1,5 @@
 // Text index on collection beers (database beer_catalog), run in mongosh
 db.beers.createIndex({ name: "text", description: "text" })
+
+// Unique index on beers.beer_id: rejects a duplicate id (POST answers 409)
+db.beers.createIndex({ beer_id: 1 }, { unique: true, name: "beer_id_unique" })

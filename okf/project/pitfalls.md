@@ -3,7 +3,7 @@ type: Playbook
 title: "Technical pitfalls"
 description: "Known traps in ASP.NET Core and MongoDB for this project."
 tags: [project, troubleshooting]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:11:53Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:25:35Z" }
 sources:
   - id: agents
     resource: "../../CLAUDE.md"
@@ -19,6 +19,9 @@ These are expected traps; the search behaviour was observed on the seed data.
 | `UUID().toString()` in `mongosh` | Returns unreadable bytes, not the GUID text | Use `crypto.randomUUID()` |
 | Framework binding failures (bad JSON, wrong type, missing query parameter) | Default 400 without the project's JSON error shape | Bind nullable values and validate in the handler |
 | snake_case field names | C# property names do not match BSON or JSON | Map both explicitly |
+| `[RegularExpression]` annotation | Accepts an empty string | Use a custom attribute for "not blank when sent" |
+| Built-in Minimal API validation | Returns `errors` as an object keyed by property name | Run the annotations with `Validator.TryValidateObject` and build the list |
+| Fresh database without the unique index | Duplicate `beer_id`s are accepted | Create the indexes from `database/indexes.txt` |
 | `.env` files | .NET does not load them by itself | Load the file or set environment variables |
 | MongoDB text index | No Czech stemming | Keep styles and descriptions in English |
 | Czech names with the English text index | `Svijanský` finds the beers but `svijansky` finds nothing, and `medved` finds nothing; `knezna` does match `Kněžna` | Type names with diacritics when demonstrating search |

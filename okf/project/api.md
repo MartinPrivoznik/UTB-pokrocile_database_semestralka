@@ -3,7 +3,7 @@ type: API Endpoint
 title: "Beer Catalog API"
 description: "The endpoints of the project API with status codes and behaviour."
 tags: [project, api]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:11:53Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:25:35Z" }
 sources:
   - id: readme
     resource: "../../README.md"
@@ -30,6 +30,7 @@ Base URL in development: `http://localhost:3000`. The API is not implemented yet
 - Errors are JSON: `{ "error": "..." }` or `{ "errors": ["..."] }`.[^agents]
 - POST and PUT verify that the referenced brewery exists; an unknown brewery is 400.
 - A negative `abv` must be rejected.
+- A duplicate `beer_id` is detected by the unique index and answered with 409.
 - Field types are in the [data model](data-model.md).
 
 # Example body

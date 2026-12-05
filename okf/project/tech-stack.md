@@ -3,8 +3,11 @@ type: Reference
 title: "Technology stack"
 description: "Technologies and tools used in the project, with the versions that are fixed so far."
 tags: [project, technology]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T14:53:03Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:25:35Z" }
 sources:
+  - id: backend
+    resource: "../../backend/CLAUDE.md"
+    title: "Backend instructions"
   - id: readme
     resource: "../../README.md"
     title: "README"
@@ -20,7 +23,9 @@ sources:
 | Database | MongoDB Atlas | cluster version not recorded |
 | Backend language and runtime | C#, .NET | .NET 10 (`net10.0`); SDK pinned to 10.0.100 with `rollForward: latestFeature`[^sdk] |
 | API framework | ASP.NET Core Minimal API | part of .NET 10 |
-| Database driver | MongoDB .NET Driver (`MongoDB.Driver`) | not chosen yet |
+| Database driver | MongoDB .NET Driver (`MongoDB.Driver`), no ORM or ODM | 3.14.1 planned[^backend] |
+| `.env` loading | `DotNetEnv` | 3.2.0 planned |
+| Validation | Data annotations | part of .NET 10 |
 | Client | React with TypeScript | not chosen yet |
 | Client build tool | Vite | not chosen yet |
 | Styling | Tailwind CSS | not chosen yet |
@@ -47,3 +52,4 @@ Checked on 2026-12-05. These are not requirements of the project.
 
 [^readme]: README
 [^sdk]: .NET SDK pin
+[^backend]: Backend instructions

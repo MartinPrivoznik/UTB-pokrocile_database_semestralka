@@ -3,8 +3,11 @@ type: Playbook
 title: "Development setup and conventions"
 description: "Configuration, code style, Git rules and documentation duties."
 tags: [project, development]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:07:43Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:25:35Z" }
 sources:
+  - id: backend
+    resource: "../../backend/CLAUDE.md"
+    title: "Backend instructions"
   - id: agents
     resource: "../../CLAUDE.md"
     title: "Agent instructions (CLAUDE.md)"
@@ -32,7 +35,7 @@ sources:
 | `DB_NAME` | Database name |
 | `PORT` | API port, 3000 |
 
-.NET does not load `.env` files by itself.[^agents] The database is `beer_catalog`. Atlas setup steps are in [setup and troubleshooting](../assignment/setup.md).
+.NET does not load `.env` files by itself, so the backend uses `DotNetEnv`.[^backend] Backend conventions are in `backend/CLAUDE.md`. The database is `beer_catalog`. Atlas setup steps are in [setup and troubleshooting](../assignment/setup.md).
 
 # Commands
 
@@ -59,3 +62,4 @@ UTF-8, LF line endings, final newline; 2-space indentation, 4 spaces for C# and 
 [^editorconfig]: Editor configuration
 [^gitignore]: Git ignore rules
 [^sdk]: .NET SDK pin
+[^backend]: Backend instructions

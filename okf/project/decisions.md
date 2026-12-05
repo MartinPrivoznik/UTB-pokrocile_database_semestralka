@@ -3,7 +3,7 @@ type: Decision Log
 title: "Project decisions"
 description: "Decisions made by the owner, with reasons where they are known."
 tags: [project, decisions]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:11:53Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:25:35Z" }
 ---
 
 All entries are as of 2026-12-05. A reason is given only where it is known.
@@ -28,3 +28,10 @@ All entries are as of 2026-12-05. A reason is given only where it is known.
 | `beer_id` and `brewery_id` are GUIDs, replacing ids like `B01` and `101` | Chosen by the owner |
 | GUIDs stored as lowercase strings; the client generates new `beer_id`s | Readable in exports and URLs, and the duplicate-id 409 stays testable; proposed by the agent |
 | Teacher's contact and course materials are not published | The repository is public; proposed by the agent |
+| Official MongoDB .NET Driver, no ORM or ODM layer | Queries stay close to MongoDB; accepted by the owner |
+| One backend project with folders; endpoints in `Program.cs`, business logic in services that use the driver directly (no repository layer, no `Endpoints` folder) | Chosen by the owner, to keep it simple |
+| Validation with data annotations | Chosen by the owner |
+| Duplicate `beer_id` rejected by a unique index | Chosen by the owner |
+| Solution file in the `slnx` format | Chosen by the owner, so the project opens in any tool |
+| `DotNetEnv` for `.env`, no other extra packages, no `_id` in responses, global error handling, text score in search results, typed `$lookup` pipeline | Proposed by the agent, accepted by the owner |
+| Backend has its own `backend/CLAUDE.md` with its technical information | Chosen by the owner |

@@ -19,7 +19,7 @@ Web application for browsing and managing beers, searching them by name or descr
 | Part | Technology |
 |---|---|
 | Database | MongoDB Atlas |
-| Backend | C#, .NET 10, ASP.NET Core Minimal API, MongoDB .NET Driver |
+| Backend | C#, .NET 10, ASP.NET Core Minimal API, MongoDB .NET Driver, data annotations |
 | Client | React, Vite, TypeScript, Tailwind CSS |
 | API testing tool | Postman |
 
@@ -73,6 +73,12 @@ db.beers.find(
 
 The search endpoint `GET /api/beers/search?query=...` runs this query with the user's search term and returns the matching beers ordered by relevance.
 
+Besides the text index, a unique index on `beer_id` prevents two beers with the same identifier:
+
+```js
+db.beers.createIndex({ beer_id: 1 }, { unique: true, name: "beer_id_unique" })
+```
+
 ## 5. API endpoints
 
 | Method | URL | Description |
@@ -97,12 +103,13 @@ The collection has a successful request for every endpoint and error requests (4
 
 ### Database
 
-Import both collections into your own cluster and create the text index (`mongoimport` and `mongosh` required, `MONGODB_URI` set to your connection string):
+Import both collections into your own cluster and create the indexes (`mongoimport` and `mongosh` required, `MONGODB_URI` set to your connection string):
 
 ```bash
 mongoimport --uri "$MONGODB_URI" --db beer_catalog --collection beers --jsonArray --file database/beers.json
 mongoimport --uri "$MONGODB_URI" --db beer_catalog --collection breweries --jsonArray --file database/breweries.json
 mongosh "$MONGODB_URI" --eval 'db.getSiblingDB("beer_catalog").beers.createIndex({ name: "text", description: "text" })'
+mongosh "$MONGODB_URI" --eval 'db.getSiblingDB("beer_catalog").beers.createIndex({ beer_id: 1 }, { unique: true, name: "beer_id_unique" })'
 ```
 
 ### Backend and client
