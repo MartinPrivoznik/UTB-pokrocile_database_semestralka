@@ -3,21 +3,24 @@ type: Playbook
 title: "Technical pitfalls"
 description: "Known traps in ASP.NET Core and MongoDB for this project."
 tags: [project, troubleshooting]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:30:09Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:36:10Z" }
 sources:
   - id: agents
     resource: "../../CLAUDE.md"
     title: "Agent instructions (CLAUDE.md)"
 ---
 
-These are expected traps; the search behaviour was observed on the seed data.
+Traps expected or met in this project; the search behaviour was observed on the seed data.
 
 | Pitfall | Consequence | What to do |
 |---|---|---|
 | `{id:guid}` route constraint | `/api/breweries/abc` answers 404 instead of 400 | Take the id as `string` and use `Guid.TryParse` |
 | GUIDs stored as text | An upper-case GUID matches nothing | Query with the parsed `Guid.ToString()`, which is lowercase |
 | `UUID().toString()` in `mongosh` | Returns unreadable bytes, not the GUID text | Use `crypto.randomUUID()` |
-| Framework binding failures (bad JSON, wrong type, missing query parameter) | Default 400 without a message naming the field | Bind nullable values and annotate them; enable Problem Details and status code pages |
+| Framework binding failures (bad JSON, wrong type) | 400 without a message naming the field | Enable Problem Details and status code pages; keep body properties nullable so missing ones reach validation |
+| Built-in validation skips a `null` parameter | `[Required] string? query` let a missing query through, and the search answered 500 | Declare `string query = ""` |
+| Keys in `errors` | They are C# property names (`BeerId`), not JSON names | Write JSON names into the messages |
+| `DotNetEnv` | `.env` values overwrite existing environment variables | Change `.env`, not the shell variable |
 | snake_case field names | C# property names do not match BSON or JSON | Map both explicitly |
 | `[RegularExpression]` annotation | Accepts an empty string | Use a custom attribute for "not blank when sent" |
 | Validation errors in Problem Details | `errors` is an object keyed by field, not a list | The client collects the messages from all keys |

@@ -2,7 +2,7 @@
 
 Semester project for Advanced Database Systems, Tomas Bata University in Zlín.
 
-> Work in progress: the database is ready; the backend and client are not implemented yet.
+> Work in progress: the database and backend are ready; the client is not implemented yet.
 
 ## 1. Student and project
 
@@ -90,6 +90,9 @@ db.beers.createIndex({ beer_id: 1 }, { unique: true, name: "beer_id_unique" })
 | POST | `/api/beers` | Add a beer |
 | PUT | `/api/beers/{id}` | Edit a beer |
 | DELETE | `/api/beers/{id}` | Delete a beer |
+| GET | `/api/beers/{id}/full` | Bonus: one beer with its brewery, joined by `$lookup` |
+
+Errors are returned as JSON in the Problem Details format: validation errors (400) list the messages per field in `errors`; 404 and 409 explain the problem in `detail`.
 
 ### Testing with Postman
 
@@ -112,9 +115,32 @@ mongosh "$MONGODB_URI" --eval 'db.getSiblingDB("beer_catalog").beers.createIndex
 mongosh "$MONGODB_URI" --eval 'db.getSiblingDB("beer_catalog").beers.createIndex({ beer_id: 1 }, { unique: true, name: "beer_id_unique" })'
 ```
 
-### Backend and client
+### Backend
 
-_To be completed once they exist._
+Requires the .NET 10 SDK. Create the configuration file and put your connection string in it:
+
+```bash
+cd backend
+cp .env.example .env
+```
+
+| Variable | Meaning |
+|---|---|
+| `MONGODB_URI` | MongoDB Atlas connection string |
+| `DB_NAME` | Database name, `beer_catalog` |
+| `PORT` | Port of the API, `3000` |
+
+Then start the API from the `backend` folder:
+
+```bash
+dotnet run --project BeerCatalog.Api
+```
+
+It listens on `http://localhost:3000`; try `http://localhost:3000/api/beers`. The solution `BeerCatalog.slnx` can also be opened in an IDE.
+
+### Client
+
+_To be completed once it exists._
 
 ## Repository structure
 

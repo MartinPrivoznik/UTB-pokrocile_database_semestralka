@@ -2,6 +2,10 @@
 
 ## 2026-12-05
 
+* Changed service lifetimes to transient: [architecture](project/architecture.md) and [decisions](project/decisions.md).
+
+* Implemented the backend: updated [API](project/api.md), [architecture](project/architecture.md), [technology stack](project/tech-stack.md), [pitfalls](project/pitfalls.md), [development](project/development.md), [Postman](project/postman.md), [client](project/client.md), [decisions](project/decisions.md) and [progress](project/progress.md).
+
 * Switched to built-in validation and .NET Problem Details errors: [API](project/api.md), [client](project/client.md), [technology stack](project/tech-stack.md), [pitfalls](project/pitfalls.md) and [decisions](project/decisions.md).
 
 * Recorded the backend decisions (layers, annotations, unique index) in [architecture](project/architecture.md), [technology stack](project/tech-stack.md), [decisions](project/decisions.md), [data model](project/data-model.md), [API](project/api.md), [development](project/development.md), [pitfalls](project/pitfalls.md) and [progress](project/progress.md).

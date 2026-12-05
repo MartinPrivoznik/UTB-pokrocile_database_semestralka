@@ -77,7 +77,7 @@ This repository is public and is also the submitted work. Never add secrets, cou
 
 ## Current state
 
-The database is ready: Atlas database `beer_catalog` (17 beers, 8 breweries, text index), exported to `database/`. The Postman collection and OKF bundle exist. Backend decisions are recorded in [backend/CLAUDE.md](backend/CLAUDE.md); the .NET and React projects are not scaffolded. **Do not create the .NET or React project until asked.** Remove a folder's `.gitkeep` once it has real content.
+The database is ready: Atlas database `beer_catalog` (17 beers, 8 breweries, text index), exported to `database/`. The backend is implemented ([backend/CLAUDE.md](backend/CLAUDE.md)) and the Postman collection passes against it. The OKF bundle exists. The React project is not scaffolded. **Do not create the React project until asked.** Remove a folder's `.gitkeep` once it has real content.
 
 ## Architecture
 
@@ -95,7 +95,7 @@ Exactly two collections, at least 5 documents each, and one text index (`beers`:
 
 `beer_id` and `brewery_id` are GUIDs stored as lowercase strings (not BSON UUID). The client generates `beer_id` for a new beer (`crypto.randomUUID()`).
 
-Validation decided by the owner: `beer_id`, `name`, `abv` (number 0–70) and `brewery_id` (existing brewery) are required; `style` and `description` are optional. Bonus to implement: `GET /api/beers/{id}/full` with `$lookup`. In development the client reaches the API through the Vite proxy (no CORS).
+Validation decided by the owner: `beer_id`, `name`, `abv` (number 0–70) and `brewery_id` (existing brewery) are required; `style` and `description` are optional. In development the client reaches the API through the Vite proxy (no CORS).
 
 | Endpoint                                                              | Statuses                                             |
 | --------------------------------------------------------------------- | ---------------------------------------------------- |
@@ -106,6 +106,7 @@ Validation decided by the owner: `beer_id`, `name`, `abv` (number 0–70) and `b
 | `POST /api/beers`                                                     | 201, 400, 409 duplicate `beer_id`, 500               |
 | `PUT /api/beers/{id}` (changes only the fields sent, never `beer_id`) | 200, 400, 404, 500                                   |
 | `DELETE /api/beers/{id}`                                              | 200, 404, 500                                        |
+| `GET /api/beers/{id}/full` (bonus, beer with `brewery`)               | 200, 404, 500                                        |
 
 - Errors use the standard .NET Problem Details format: validation errors carry `errors` (field name → list of messages), other errors `title` and possibly `detail`.
 - Documents are addressed by `beer_id` / `brewery_id`, not `_id`.
@@ -132,10 +133,13 @@ The API is tested and demonstrated at the defense with Postman. `postman/Beer Ca
 
 ## Commands
 
-No build, run or test commands exist yet. After data changes in Atlas, re-export both collections (`MONGODB_URI` set):
+Backend (from `backend/`, needs the .NET 10 SDK and `backend/.env`): `dotnet build BeerCatalog.slnx`, `dotnet run --project BeerCatalog.Api`, `dotnet format BeerCatalog.slnx`. There are no client commands yet.
+
+After data changes in Atlas, re-export both collections (`MONGODB_URI` set):
 
 ```bash
 mongoexport --uri "$MONGODB_URI" --db beer_catalog --collection beers --jsonArray --pretty --sort '{"name":1}' --out database/beers.json
 mongoexport --uri "$MONGODB_URI" --db beer_catalog --collection breweries --jsonArray --pretty --sort '{"name":1}' --out database/breweries.json
 ```
- API tests are run from Postman (Collection Runner) against the running backend.
+
+API tests are run from Postman (Collection Runner) against the running backend.

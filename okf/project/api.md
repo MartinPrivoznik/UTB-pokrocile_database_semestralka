@@ -3,7 +3,7 @@ type: API Endpoint
 title: "Beer Catalog API"
 description: "The endpoints of the project API with status codes and behaviour."
 tags: [project, api]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:30:09Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:36:10Z" }
 sources:
   - id: readme
     resource: "../../README.md"
@@ -13,7 +13,7 @@ sources:
     title: "Agent instructions (CLAUDE.md)"
 ---
 
-Base URL in development: `http://localhost:3000`. The API is not implemented yet; this is its contract.[^agents]
+Base URL in development: `http://localhost:3000`. The API is implemented in `backend/`.[^agents]
 
 | Method and URL | Description | Statuses |
 |---|---|---|
@@ -24,12 +24,13 @@ Base URL in development: `http://localhost:3000`. The API is not implemented yet
 | `POST /api/beers` | Add a beer | 201, 400, 409 duplicate `beer_id`, 500 |
 | `PUT /api/beers/{id}` | Change only the fields sent, never `beer_id` | 200, 400, 404, 500 |
 | `DELETE /api/beers/{id}` | Delete a beer | 200, 404, 500 |
+| `GET /api/beers/{id}/full` | Bonus: the beer with its `brewery`, joined by `$lookup` | 200, 404, 500 |
 
 # Rules
 
-- Errors use the standard .NET Problem Details format, not the shape of the assignment example: validation errors have `title` and `errors` (field name → list of messages); other errors have `title`, `status` and possibly `detail`.[^agents]
+- Errors use the standard .NET Problem Details format, not the shape of the assignment example: validation errors have `title` and `errors` (field name → list of messages); other errors have `title`, `status` and possibly `detail`. Keys in `errors` are C# names (`BeerId`, `Abv`, `BreweryId`, `query`, `id`, `body`); the messages use the JSON names.[^agents]
 - POST and PUT verify that the referenced brewery exists; an unknown brewery is 400.
-- A negative `abv` must be rejected.
+- `abv` must be a JSON number from 0 to 70; text such as `"5"` is rejected.
 - A duplicate `beer_id` is detected by the unique index and answered with 409.
 - Field types are in the [data model](data-model.md).
 
@@ -46,7 +47,7 @@ Base URL in development: `http://localhost:3000`. The API is not implemented yet
 }
 ```
 
-Required on creation: `beer_id`, `name`, `abv` (number 0–70) and `brewery_id` (existing brewery); `style` and `description` are optional. Both ids must be GUIDs (400 otherwise); the client generates the `beer_id`. A non-GUID beer id in a URL answers 404. The bonus endpoint `GET /api/beers/{id}/full` (beer joined with its brewery by `$lookup`) is planned. The wording of error messages is not decided yet. General rules from the assignment are in [REST API](../assignment/rest-api.md).
+Required on creation: `beer_id`, `name`, `abv` (number 0–70) and `brewery_id` (existing brewery); `style` and `description` are optional. Both ids must be GUIDs (400 otherwise); the client generates the `beer_id`. A non-GUID beer id in a URL answers 404. DELETE answers 200 with a `message`. General rules from the assignment are in [REST API](../assignment/rest-api.md).
 
 [^readme]: README
 [^agents]: Agent instructions (CLAUDE.md)

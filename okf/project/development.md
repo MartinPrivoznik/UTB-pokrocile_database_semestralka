@@ -3,7 +3,7 @@ type: Playbook
 title: "Development setup and conventions"
 description: "Configuration, code style, Git rules and documentation duties."
 tags: [project, development]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:25:35Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:36:10Z" }
 sources:
   - id: backend
     resource: "../../backend/CLAUDE.md"
@@ -39,7 +39,15 @@ sources:
 
 # Commands
 
-No build, run or test commands exist yet.[^agents]
+Run from `backend/`, where `global.json` selects the .NET 10 SDK:[^backend]
+
+```bash
+dotnet build BeerCatalog.slnx
+dotnet run --project BeerCatalog.Api
+dotnet format BeerCatalog.slnx
+```
+
+There is no test project and no client yet.[^agents]
 
 # Code style
 
@@ -52,7 +60,7 @@ UTF-8, LF line endings, final newline; 2-space indentation, 4 spaces for C# and 
 # Rules for agents
 
 - Never commit or push; the owner does that after review.[^agents]
-- Do not create the .NET or React project until asked.
+- Do not create the React project until asked.
 - Keep `CLAUDE.md`, `README.md`, this knowledge base and the Postman collection current.
 - Nothing in the repository links to or mentions files outside it.
 - No secrets, course materials, personal contacts or other students' data.
