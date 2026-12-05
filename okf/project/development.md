@@ -3,7 +3,7 @@ type: Playbook
 title: "Development setup and conventions"
 description: "Configuration, code style, Git rules and documentation duties."
 tags: [project, development]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:36:10Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:49:57Z" }
 sources:
   - id: backend
     resource: "../../backend/CLAUDE.md"
@@ -46,6 +46,14 @@ dotnet build BeerCatalog.slnx
 dotnet run --project BeerCatalog.Api
 dotnet format BeerCatalog.slnx
 ```
+
+With Docker instead of the .NET SDK:[^backend]
+
+```bash
+docker compose up --build
+```
+
+Compose sets `API_HOST=0.0.0.0` so that the published port reaches the API; outside Docker the API listens on `localhost`.
 
 There is no test project and no client yet.[^agents]
 

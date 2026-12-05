@@ -3,7 +3,7 @@ type: Reference
 title: "Architecture"
 description: "How the client, API and database fit together and what each folder is responsible for."
 tags: [project, architecture]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:42:02Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:49:57Z" }
 sources:
   - id: backend
     resource: "../../backend/CLAUDE.md"
@@ -35,6 +35,10 @@ Endpoints  -->  Services (business logic)  -->  MongoDB.Driver collections
 ```
 
 One project in `backend/BeerCatalog.Api/` with a `backend/BeerCatalog.slnx` solution. Folders: `Endpoints`, `Data`, `Models`, `Contracts`, `Services`, `Validation`. `Program.cs` holds configuration, the database connection, dependency injection and error handling, and calls the endpoint mappings. There are no controllers and no repository layer; services do not deal with HTTP. `MongoContext`, which holds the one `MongoClient` database, is a singleton; services are transient.[^backend]
+
+# Containers
+
+The backend can also run in Docker: `backend/Dockerfile` builds it and `backend/docker-compose.yml` starts the single service `api`. There is no database container; it connects to the same Atlas database as development, configured by `backend/.env`. The port is published on the local computer only.[^backend]
 
 See [API](api.md), [client](client.md) and [data model](data-model.md). The backend exists; no client code yet ([progress](progress.md)).
 

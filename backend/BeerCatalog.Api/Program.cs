@@ -14,6 +14,8 @@ Env.TraversePath().Load();
 var mongoUri = Environment.GetEnvironmentVariable("MONGODB_URI");
 var databaseName = Environment.GetEnvironmentVariable("DB_NAME") ?? "beer_catalog";
 var port = Environment.GetEnvironmentVariable("PORT") ?? "3000";
+// Only this computer by default; in Docker it is 0.0.0.0, so that the published port reaches the API.
+var host = Environment.GetEnvironmentVariable("API_HOST") ?? "localhost";
 
 if (string.IsNullOrWhiteSpace(mongoUri))
 {
@@ -41,7 +43,7 @@ catch (Exception exception)
 // ---------- Services ----------
 
 var builder = WebApplication.CreateBuilder(args);
-builder.WebHost.UseUrls($"http://localhost:{port}");
+builder.WebHost.UseUrls($"http://{host}:{port}");
 
 // One MongoClient (inside the context) for the whole application: it is thread-safe and pools connections.
 builder.Services.AddSingleton(new MongoContext(database));

@@ -3,7 +3,7 @@ type: Decision Log
 title: "Project decisions"
 description: "Decisions made by the owner, with reasons where they are known."
 tags: [project, decisions]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:42:02Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:49:57Z" }
 ---
 
 All entries are as of 2026-12-05. A reason is given only where it is known.
@@ -38,4 +38,5 @@ All entries are as of 2026-12-05. A reason is given only where it is known.
 | `DotNetEnv` for `.env`, no other extra packages, no `_id` in responses, central error handling, text score in search results, typed `$lookup` pipeline | Proposed by the agent, accepted by the owner |
 | Backend has its own `backend/CLAUDE.md` with its technical information | Chosen by the owner |
 | Services are registered as transient; the database context stays a singleton | Transient services chosen by the owner; `MongoClient` is thread-safe and pools connections, so one instance is reused |
+| The backend can also run with Docker Compose, against the same Atlas database as development | Chosen by the owner |
 | Numbers in request bodies must be JSON numbers | Matches the `abv` rule; decided by the agent during implementation |

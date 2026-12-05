@@ -1,0 +1,7 @@
+# Secrets must never get into the image.
+**/.env
+**/.env.*
+
+# Build output of the host; the image builds its own.
+**/bin
+**/obj

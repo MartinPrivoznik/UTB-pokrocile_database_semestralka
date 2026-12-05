@@ -133,7 +133,7 @@ The API is tested and demonstrated at the defense with Postman. `postman/Beer Ca
 
 ## Commands
 
-Backend (from `backend/`, needs the .NET 10 SDK and `backend/.env`): `dotnet build BeerCatalog.slnx`, `dotnet run --project BeerCatalog.Api`, `dotnet format BeerCatalog.slnx`. There are no client commands yet.
+Backend (from `backend/`, needs the .NET 10 SDK and `backend/.env`): `dotnet build BeerCatalog.slnx`, `dotnet run --project BeerCatalog.Api`, `dotnet format BeerCatalog.slnx`. With Docker instead of the SDK: `docker compose up --build`. There are no client commands yet.
 
 After data changes in Atlas, re-export both collections (`MONGODB_URI` set):
 

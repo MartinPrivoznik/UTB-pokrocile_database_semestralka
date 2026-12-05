@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    # The same configuration as in development: MONGODB_URI (Atlas), DB_NAME and PORT.
+    env_file: .env
+    environment:
+      # Listen on all interfaces of the container, not only on its own localhost.
+      API_HOST: 0.0.0.0
+    ports:
+      # Published only on this computer: the API has no authentication.
+      - "127.0.0.1:${PORT:-3000}:${PORT:-3000}"

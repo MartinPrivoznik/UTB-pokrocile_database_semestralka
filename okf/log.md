@@ -2,6 +2,8 @@
 
 ## 2026-12-05
 
+* Added Docker files for the backend: [architecture](project/architecture.md), [technology stack](project/tech-stack.md), [development](project/development.md), [decisions](project/decisions.md) and [progress](project/progress.md).
+
 * Moved the endpoints into an `Endpoints` folder: [architecture](project/architecture.md) and [decisions](project/decisions.md).
 
 * Changed service lifetimes to transient: [architecture](project/architecture.md) and [decisions](project/decisions.md).

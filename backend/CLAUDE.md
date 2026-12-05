@@ -26,6 +26,9 @@ One project with folders:
 ```
 backend/
   BeerCatalog.slnx
+  Dockerfile
+  docker-compose.yml
+  .dockerignore
   BeerCatalog.Api/
     BeerCatalog.Api.csproj
     Program.cs        configuration, DB connection, DI, error handling
@@ -56,7 +59,15 @@ backend/
 
 ## Configuration
 
-`backend/.env` (ignored by Git, never print or commit its values) with `MONGODB_URI`, `DB_NAME` and `PORT`; keep `.env.example` in sync (names only). Load it with `Env.TraversePath().Load()`, which searches upwards from the working directory. Values in `.env` override environment variables of the same name. The API stops at startup with a message if `MONGODB_URI` is missing or a `ping` to Atlas fails. It listens on `http://localhost:{PORT}`, HTTP only; `launchSettings.json` sets only the Development environment, so keep URLs out of it. No CORS: the client uses the Vite proxy.
+`backend/.env` (ignored by Git, never print or commit its values) with `MONGODB_URI`, `DB_NAME` and `PORT`; keep `.env.example` in sync (names only). Load it with `Env.TraversePath().Load()`, which searches upwards from the working directory. Values in `.env` override environment variables of the same name. The API stops at startup with a message if `MONGODB_URI` is missing or a `ping` to Atlas fails. It listens on `http://{API_HOST}:{PORT}` (`localhost` unless Compose sets it), HTTP only; `launchSettings.json` sets only the Development environment, so keep URLs out of it. No CORS: the client uses the Vite proxy.
+
+## Docker
+
+- `Dockerfile`: multi-stage build (SDK image publishes, ASP.NET Core runtime image runs as the unprivileged `$APP_UID` user). The build context is `backend/`.
+- `docker-compose.yml`: one service `api`; there is no database container, it uses the same Atlas database as development. `env_file: .env` passes the configuration; `API_HOST=0.0.0.0` makes the API reachable from outside the container; the port is published on `127.0.0.1:${PORT}` only.
+- `.dockerignore` keeps `.env` out of the image, and the host's `bin`/`obj` out of the build. There is no `.env` file in the container; `DotNetEnv` does nothing then.
+- `API_HOST` (default `localhost`) is set only by Compose; it does not belong in `.env`.
+- The container runs in the Production environment.
 
 ## Documents
 
@@ -113,6 +124,7 @@ Run from `backend/`, where `global.json` selects the .NET 10 SDK (if the default
 dotnet build BeerCatalog.slnx
 dotnet run --project BeerCatalog.Api
 dotnet format BeerCatalog.slnx
+docker compose up --build
 ```
 
 There is no test project; the API is tested with the Postman collection.

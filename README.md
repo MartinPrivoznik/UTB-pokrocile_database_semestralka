@@ -20,6 +20,7 @@ Web application for browsing and managing beers, searching them by name or descr
 |---|---|
 | Database | MongoDB Atlas |
 | Backend | C#, .NET 10, ASP.NET Core Minimal API, MongoDB .NET Driver, data annotations |
+| Containers | Docker and Docker Compose (backend, optional) |
 | Client | React, Vite, TypeScript, Tailwind CSS |
 | API testing tool | Postman |
 
@@ -117,7 +118,7 @@ mongosh "$MONGODB_URI" --eval 'db.getSiblingDB("beer_catalog").beers.createIndex
 
 ### Backend
 
-Requires the .NET 10 SDK. Create the configuration file and put your connection string in it:
+Requires the .NET 10 SDK or Docker. Create the configuration file and put your connection string in it:
 
 ```bash
 cd backend
@@ -130,13 +131,21 @@ cp .env.example .env
 | `DB_NAME` | Database name, `beer_catalog` |
 | `PORT` | Port of the API, `3000` |
 
-Then start the API from the `backend` folder:
+Then start the API from the `backend` folder, either with the .NET SDK:
 
 ```bash
 dotnet run --project BeerCatalog.Api
 ```
 
-It listens on `http://localhost:3000`; try `http://localhost:3000/api/beers`. The solution `BeerCatalog.slnx` can also be opened in an IDE.
+or with Docker Compose, which builds the image and needs no .NET installed:
+
+```bash
+docker compose up --build
+```
+
+Stop it with `Ctrl+C`; `docker compose down` removes the container. The container connects to the same Atlas database, configured by the same `.env` file.
+
+Either way the API listens on `http://localhost:3000`; try `http://localhost:3000/api/beers`. The solution `BeerCatalog.slnx` can also be opened in an IDE.
 
 ### Client
 

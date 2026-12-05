@@ -3,7 +3,7 @@ type: Reference
 title: "Technology stack"
 description: "Technologies and tools used in the project, with the versions that are fixed so far."
 tags: [project, technology]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:36:10Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:49:57Z" }
 sources:
   - id: backend
     resource: "../../backend/CLAUDE.md"
@@ -30,6 +30,7 @@ sources:
 | Client | React with TypeScript | not chosen yet |
 | Client build tool | Vite | not chosen yet |
 | Styling | Tailwind CSS | not chosen yet |
+| Containers for the backend (optional way to run it) | Docker with Docker Compose; images `dotnet/sdk:10.0` and `dotnet/aspnet:10.0` | not fixed |
 | API testing and demonstration | Postman | desktop app |
 
 [^readme]

@@ -3,7 +3,7 @@ type: Status
 title: "Progress and next steps"
 description: "What is done, what remains and which questions are open."
 tags: [project, status]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:36:10Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:49:57Z" }
 sources:
   - id: agents
     resource: "../../CLAUDE.md"
@@ -26,10 +26,12 @@ State as of 2026-12-05.
 - Unique index `beer_id_unique`; a duplicate insert was checked to fail.
 - Backend technology and architecture decided and written down in `backend/CLAUDE.md`; local `backend/.env` created.
 - Backend with the seven endpoints and the `$lookup` bonus. All 20 Postman requests returned the expected status when replayed by a script on 2026-12-05; 500 and startup failures were checked separately.
+- `Dockerfile` and `docker-compose.yml` for the backend. The published application was checked without a `.env` file; building and running the containers is not yet tested.
 - Exports and `indexes.txt` in `database/` (re-export after later data changes; import into a fresh cluster not yet tested).
 
 # Remaining
 
+- [ ] Build and run the backend with Docker Compose
 - [ ] Client project: Home, Details, New, Edit, Delete
 - [ ] Run the Postman collection in Postman itself[^agents]
 - [ ] README "How to run" for the client; test the whole section from a fresh clone
