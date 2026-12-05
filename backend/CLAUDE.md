@@ -28,7 +28,8 @@ backend/
   BeerCatalog.slnx
   BeerCatalog.Api/
     BeerCatalog.Api.csproj
-    Program.cs        configuration, DI, error handling, all endpoints
+    Program.cs        configuration, DB connection, DI, error handling
+    Endpoints/        BeerEndpoints, BreweryEndpoints
     Data/             MongoContext: typed collections
     Models/           Beer, Brewery, BeerWithBrewery (documents)
     Contracts/        CreateBeerRequest, UpdateBeerRequest (request bodies with annotations)
@@ -38,9 +39,9 @@ backend/
 
 ## Layers
 
-`Program.cs` (endpoints) → `Services` (business logic) → `MongoDB.Driver`.
+`Endpoints` → `Services` (business logic) → `MongoDB.Driver`.
 
-- Endpoints are written directly in `Program.cs`; there is no `Endpoints` folder and there are no controllers. An endpoint receives already validated input, calls a service and turns the result into an HTTP response.
+- There are no controllers. Each class in `Endpoints` has one extension method (`MapBeerEndpoints`, `MapBreweryEndpoints`) that `Program.cs` calls; the handlers are named private static methods in the same class. An endpoint receives already validated input, calls a service and turns the result into an HTTP response.
 - Services hold the business logic (brewery exists, duplicate id, what to update) and are the only code that queries the database. They know nothing about HTTP: they return models, `null`, or a small result enum such as `Created`, `DuplicateId`, `BreweryNotFound`.
 - There is no repository layer: services use the driver collections from `MongoContext` directly. No interfaces for services unless something needs them.
 - One `MongoClient` for the whole application, held through the singleton `MongoContext` (the client is thread-safe and pools connections, so never create it per request). Services are transient.
@@ -49,7 +50,7 @@ backend/
 
 - Simple and readable: the code is explained line by line at the defense.
 - Nullable reference types and implicit usings on, file-scoped namespaces, primary constructors for injected dependencies, `async`/`await` for all database calls.
-- `MapGroup` for the shared URL prefix; keep each endpoint short.
+- `MapGroup` for the shared URL prefix; handlers are named methods, kept short.
 - Code and comments in English; short comments only where the reason is not obvious.
 - Format with `dotnet format`; `.editorconfig` is in the repository root.
 
@@ -100,7 +101,7 @@ Every error uses the standard .NET Problem Details format (`application/problem+
 
 - An `{id:guid}` route constraint turns `/api/breweries/abc` into 404. Take the id as `string` and use `Guid.TryParse` to return 400.
 - Ids are matched as text: query with the parsed `Guid.ToString()`, which is lowercase, and store new ids the same way.
-- Automatic validation skips a parameter that is `null`: `[Required] string? query` let a missing `query` through and the search answered 500. Declare it as `string query = ""`.
+- Automatic validation skips a parameter that is `null`: `[Required] string? query` let a missing `query` through and the search answered 500. Declare it as `string query = ""` (a C# optional parameter, so it comes last in the handler).
 - `Env.Load` overwrites existing environment variables.
 - `/api/beers/search` and `/api/beers/{id}` do not clash: Minimal API routing prefers the literal segment.
 

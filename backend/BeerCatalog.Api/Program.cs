@@ -1,9 +1,7 @@
-using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
-using BeerCatalog.Api.Contracts;
 using BeerCatalog.Api.Data;
+using BeerCatalog.Api.Endpoints;
 using BeerCatalog.Api.Services;
-using BeerCatalog.Api.Validation;
 using DotNetEnv;
 using MongoDB.Bson;
 using MongoDB.Driver;
@@ -68,93 +66,10 @@ app.UseExceptionHandler();
 // Gives a Problem Details body to error responses that would otherwise be empty.
 app.UseStatusCodePages();
 
-// ---------- Beers ----------
+// ---------- Endpoints ----------
 
-var beers = app.MapGroup("/api/beers");
-
-beers.MapGet("/", async (BeerService service) =>
-{
-    return Results.Ok(await service.GetAllAsync());
-});
-
-// The default "" is needed: automatic validation skips a missing (null) value, but checks an empty one.
-beers.MapGet("/search", async (
-    BeerService service,
-    [Required(ErrorMessage = "query is required")] string query = "") =>
-{
-    // Nothing found is still 200, with an empty array.
-    return Results.Ok(await service.SearchAsync(query));
-});
-
-beers.MapGet("/{id}", async (string id, BeerService service) =>
-{
-    var beer = await service.GetByIdAsync(id);
-    return beer is null ? BeerNotFound(id) : Results.Ok(beer);
-});
-
-beers.MapGet("/{id}/full", async (string id, BeerService service) =>
-{
-    var beer = await service.GetWithBreweryAsync(id);
-    return beer is null ? BeerNotFound(id) : Results.Ok(beer);
-});
-
-beers.MapPost("/", async (CreateBeerRequest request, BeerService service) =>
-{
-    var (result, beer) = await service.CreateAsync(request);
-
-    return result switch
-    {
-        CreateBeerResult.BreweryNotFound => UnknownBrewery(),
-        CreateBeerResult.DuplicateId => Results.Problem(
-            statusCode: StatusCodes.Status409Conflict,
-            detail: $"Beer {request.BeerId} already exists"),
-        _ => Results.Created($"/api/beers/{beer!.BeerId}", beer)
-    };
-});
-
-beers.MapPut("/{id}", async (string id, UpdateBeerRequest request, BeerService service) =>
-{
-    var (result, beer) = await service.UpdateAsync(id, request);
-
-    return result switch
-    {
-        UpdateBeerResult.NothingToChange => ValidationError(
-            "body", "Send at least one field to change: name, style, abv, brewery_id, description"),
-        UpdateBeerResult.BreweryNotFound => UnknownBrewery(),
-        UpdateBeerResult.BeerNotFound => BeerNotFound(id),
-        _ => Results.Ok(beer)
-    };
-});
-
-beers.MapDelete("/{id}", async (string id, BeerService service) =>
-{
-    var deleted = await service.DeleteAsync(id);
-    return deleted ? Results.Ok(new { message = $"Beer {id} deleted" }) : BeerNotFound(id);
-});
-
-// ---------- Breweries ----------
-
-app.MapGet("/api/breweries/{id}", async (
-    [GuidText(ErrorMessage = "id must be a GUID")] string id,
-    BreweryService service) =>
-{
-    var brewery = await service.GetByIdAsync(Guid.Parse(id).ToString());
-
-    return brewery is null
-        ? Results.Problem(statusCode: StatusCodes.Status404NotFound, detail: $"Brewery {id} not found")
-        : Results.Ok(brewery);
-});
+app.MapBeerEndpoints();
+app.MapBreweryEndpoints();
 
 app.Run();
 return 0;
-
-// ---------- Error responses used more than once ----------
-
-static IResult BeerNotFound(string id) =>
-    Results.Problem(statusCode: StatusCodes.Status404NotFound, detail: $"Beer {id} not found");
-
-static IResult UnknownBrewery() => ValidationError(nameof(CreateBeerRequest.BreweryId), "brewery_id does not exist");
-
-// Same shape as the 400 produced by the automatic validation.
-static IResult ValidationError(string field, string message) =>
-    Results.ValidationProblem(new Dictionary<string, string[]> { [field] = [message] });

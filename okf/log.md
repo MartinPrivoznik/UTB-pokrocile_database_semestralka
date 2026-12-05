@@ -2,6 +2,8 @@
 
 ## 2026-12-05
 
+* Moved the endpoints into an `Endpoints` folder: [architecture](project/architecture.md) and [decisions](project/decisions.md).
+
 * Changed service lifetimes to transient: [architecture](project/architecture.md) and [decisions](project/decisions.md).
 
 * Implemented the backend: updated [API](project/api.md), [architecture](project/architecture.md), [technology stack](project/tech-stack.md), [pitfalls](project/pitfalls.md), [development](project/development.md), [Postman](project/postman.md), [client](project/client.md), [decisions](project/decisions.md) and [progress](project/progress.md).

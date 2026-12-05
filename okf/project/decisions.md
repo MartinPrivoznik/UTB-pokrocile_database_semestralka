@@ -3,7 +3,7 @@ type: Decision Log
 title: "Project decisions"
 description: "Decisions made by the owner, with reasons where they are known."
 tags: [project, decisions]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:37:28Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:42:02Z" }
 ---
 
 All entries are as of 2026-12-05. A reason is given only where it is known.
@@ -29,7 +29,8 @@ All entries are as of 2026-12-05. A reason is given only where it is known.
 | GUIDs stored as lowercase strings; the client generates new `beer_id`s | Readable in exports and URLs, and the duplicate-id 409 stays testable; proposed by the agent |
 | Teacher's contact and course materials are not published | The repository is public; proposed by the agent |
 | Official MongoDB .NET Driver, no ORM or ODM layer | Queries stay close to MongoDB; accepted by the owner |
-| One backend project with folders; endpoints in `Program.cs`, business logic in services that use the driver directly (no repository layer, no `Endpoints` folder) | Chosen by the owner, to keep it simple |
+| One backend project with folders; business logic in services that use the driver directly (no repository layer, no controllers) | Chosen by the owner, to keep it simple |
+| Endpoints in an `Endpoints` folder, one class per resource with named handler methods; replaced writing them in `Program.cs` | Chosen by the owner, to keep `Program.cs` uncluttered |
 | Validation with data annotations through the built-in `AddValidation()` | Chosen by the owner; no separate validation in each endpoint |
 | Errors in the standard .NET Problem Details format, the client adapts to it | Chosen by the owner; differs from the error shape in the assignment example |
 | Duplicate `beer_id` rejected by a unique index | Chosen by the owner |

@@ -3,7 +3,7 @@ type: Reference
 title: "Architecture"
 description: "How the client, API and database fit together and what each folder is responsible for."
 tags: [project, architecture]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:37:28Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:42:02Z" }
 sources:
   - id: backend
     resource: "../../backend/CLAUDE.md"
@@ -31,10 +31,10 @@ Code has to be explained line by line at the defense, so simple, readable code i
 # Backend layers
 
 ```
-Program.cs (endpoints)  -->  Services (business logic)  -->  MongoDB.Driver collections
+Endpoints  -->  Services (business logic)  -->  MongoDB.Driver collections
 ```
 
-One project in `backend/BeerCatalog.Api/` with a `backend/BeerCatalog.slnx` solution. Folders: `Data`, `Models`, `Contracts`, `Services`, `Validation`. There are no controllers and no repository layer; services do not deal with HTTP. `MongoContext`, which holds the one `MongoClient` database, is a singleton; services are transient.[^backend]
+One project in `backend/BeerCatalog.Api/` with a `backend/BeerCatalog.slnx` solution. Folders: `Endpoints`, `Data`, `Models`, `Contracts`, `Services`, `Validation`. `Program.cs` holds configuration, the database connection, dependency injection and error handling, and calls the endpoint mappings. There are no controllers and no repository layer; services do not deal with HTTP. `MongoContext`, which holds the one `MongoClient` database, is a singleton; services are transient.[^backend]
 
 See [API](api.md), [client](client.md) and [data model](data-model.md). The backend exists; no client code yet ([progress](progress.md)).
 

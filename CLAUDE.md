@@ -83,7 +83,7 @@ The database is ready: Atlas database `beer_catalog` (17 beers, 8 breweries, tex
 
 React client → REST API (ASP.NET Core Minimal API) → MongoDB Atlas. The client never talks to MongoDB; every database operation goes through the API.
 
-- `backend/`: .NET 10 Minimal API with `MongoDB.Driver`; endpoints in `Program.cs` call services, which use the driver directly. Details in [backend/CLAUDE.md](backend/CLAUDE.md).
+- `backend/`: .NET 10 Minimal API with `MongoDB.Driver`; endpoints in `Endpoints/` call services, which use the driver directly. Details in [backend/CLAUDE.md](backend/CLAUDE.md).
 - `client/`: React, Vite, TypeScript, Tailwind CSS.
 - `database/`: `beers.json`, `breweries.json` (JSON array exports) and `indexes.txt` with the `createIndex` command.
 
