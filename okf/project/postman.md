@@ -3,14 +3,14 @@ type: Playbook
 title: "Postman collection"
 description: "Layout, requests, test data expectations and use of the Beer Catalog API collection."
 tags: [project, postman, testing]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T14:53:03Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:01:34Z" }
 sources:
   - id: collection
     resource: "../../postman/Beer%20Catalog%20API/.resources/definition.yaml"
     title: "Beer Catalog API collection definition"
   - id: postman-link
     resource: "../../postman/.postman/resources.yaml"
-    title: "Postman workspace link"
+    title: "Postman local resource manifest"
   - id: agents
     resource: "../../CLAUDE.md"
     title: "Agent instructions (CLAUDE.md)"
@@ -19,13 +19,13 @@ sources:
     title: "README"
 ---
 
-Postman is used to test the API and to demonstrate it at the defense. The collection **Beer Catalog API** has 18 requests in 7 folders.[^collection] It has not been run against an API yet, because the backend does not exist.
+Postman is used to test the API and to demonstrate it at the defense. It is used only locally, on the files in the repository.[^agents] The collection **Beer Catalog API** has 18 requests in 7 folders.[^collection] It has not been run against an API yet, because the backend does not exist.
 
 # Layout
 
 ```
 postman/
-├── .postman/resources.yaml                  Postman workspace link and local resources
+├── .postman/resources.yaml                  manifest of local resources
 ├── Beer Catalog API/
 │   ├── .resources/definition.yaml           description, variable baseUrl
 │   └── <folder>/
@@ -34,7 +34,7 @@ postman/
 └── postman/globals/workspace.globals.yaml   workspace globals (empty)
 ```
 
-The workspace link holds the workspace ID and points to the collection folder.[^postman-link]
+The manifest points to the collection folder.[^postman-link]
 
 # Request file format
 
@@ -92,9 +92,9 @@ Expected seed data is listed in the [data model](data-model.md).
 
 # Changing the collection
 
-A change of endpoints, URLs, parameters, bodies, validation, status codes, seed data or port needs a matching change in the collection. Edit the YAML files following the existing layout.[^agents]
+The collection is kept up to date continuously: a change of endpoints, URLs, parameters, bodies, validation, status codes, seed data or port needs a matching change in the same task. Edit the YAML files following the existing layout.[^agents]
 
 [^collection]: Beer Catalog API collection definition
-[^postman-link]: Postman workspace link
+[^postman-link]: Postman local resource manifest
 [^agents]: Agent instructions (CLAUDE.md)
 [^readme]: README

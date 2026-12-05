@@ -89,7 +89,7 @@ The search endpoint `GET /api/beers/search?query=...` runs this query with the u
 2. Start the API. The collection variable `baseUrl` defaults to `http://localhost:3000`.
 3. Send single requests, or run the whole collection in order with the Collection Runner.
 
-The collection covers every endpoint with successful and error requests (400, 404, 409) and checks the returned status code. It creates a temporary beer `B99` and deletes it again.
+The collection has a successful request for every endpoint and error requests (400, 404, 409) where the endpoint returns them, and checks the returned status code. It creates a temporary beer `B99` and deletes it again.
 
 ## 6. How to run
 

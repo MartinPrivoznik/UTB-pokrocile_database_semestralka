@@ -13,7 +13,7 @@ Updating `CLAUDE.md`, `README.md`, the OKF bundle and the Postman collection is 
 - `CLAUDE.md` (this file, for agents): current state, commands (build, run, lint, test, single test), architecture, conventions, decisions made by the owner and pitfalls discovered along the way. Remove what no longer applies instead of only appending.
 - `README.md` (for the reader of the submission): technology stack, data model, text index, endpoints, how to run and repository structure. Keep the six numbered sections, and replace placeholders and the work-in-progress note once they are no longer true.
 - `okf/`: the knowledge base (rules under "Knowledge base (OKF)").
-- `postman/Beer Catalog API/`: every endpoint with its success and error requests. Add, change or remove requests and their status tests along with the API (rules under "API testing: Postman").
+- `postman/Beer Catalog API/`: every endpoint with its success request and its 400, 404 and 409 requests where it returns them. Add, change or remove requests and their status tests along with the API (rules under "API testing: Postman").
 - When a change affects none of them, leave them as they are. In the final summary, say which were updated.
 
 ## Self-contained repository
@@ -108,7 +108,7 @@ Exactly two collections, at least 5 documents each, and one text index (`beers`:
 
 ## API testing: Postman
 
-The API is tested and demonstrated at the defense with Postman. `postman/Beer Catalog API/` is a Postman collection stored as YAML files: one folder per group, one `*.request.yaml` per request, and `.resources/definition.yaml` for descriptions and the `baseUrl` variable. It has success and error requests for every endpoint, each asserting its status code. `postman/.postman/resources.yaml` links it to the Postman workspace.
+The API is tested and demonstrated at the defense with Postman. `postman/Beer Catalog API/` is a Postman collection stored as YAML files: one folder per group, one `*.request.yaml` per request, and `.resources/definition.yaml` for descriptions and the `baseUrl` variable. It has a success request for every endpoint and 400, 404 and 409 requests where the endpoint returns them (500 is not covered); each request asserts its status code. Postman is used only locally, on these files; `postman/.postman/resources.yaml` is its manifest of local resources. Keep the collection up to date continuously, in the same task as each API change.
 
 - Changes to endpoints, URLs, parameters, request or response bodies, validation, status codes, seed data or `PORT` all require a matching change here.
 - Edit the YAML files directly, following the layout of the existing ones, and keep the "Testing with Postman" part of `README.md` accurate.
