@@ -3,7 +3,7 @@ type: Decision Log
 title: "Project decisions"
 description: "Decisions made by the owner, with reasons where they are known."
 tags: [project, decisions]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:38:42Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:51:06Z" }
 ---
 
 All entries are as of 2026-12-05. A reason is given only where it is known.
@@ -48,8 +48,7 @@ All entries are as of 2026-12-05. A reason is given only where it is known.
 | Client interface in English, light color scheme only, beers shown as a grid of cards | Chosen by the owner |
 | The client runs with the Vite dev server and also in Docker Compose with the backend | Chosen by the owner |
 | Search runs while the user types, with a debounce and without a button | Chosen by the owner, to show how fast it is |
-| Search finds parts of words and ignores diacritics | Chosen by the owner |
-| It is built as `$text` followed by a regular expression query, not Atlas Search or a stored normalized field | Decided by the agent: the assignment requires `$text` sorted by `textScore`, and the data model stays unchanged |
+| Search stays plain `$text`, which matches whole words; a regular expression addition was tried and removed | Chosen by the owner, who wants no workarounds |
 | The client has its own `client/CLAUDE.md` with its technical information | Proposed by the agent, following the backend |
 | The root `docker-compose.yml` includes nested compose files of the backend and the client; the whole application runs on `http://localhost:3000` | Chosen by the owner |
 | The repository root has only one compose file | Chosen by the owner |

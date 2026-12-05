@@ -2,7 +2,7 @@
 
 ## 2026-12-05
 
-* Search now runs while typing, finds parts of words and ignores diacritics: [API](project/api.md), [client](project/client.md), [Postman collection](project/postman.md), [pitfalls](project/pitfalls.md) and [decisions](project/decisions.md).
+* Search runs while typing; it stays plain `$text`: [client](project/client.md), [pitfalls](project/pitfalls.md) and [decisions](project/decisions.md).
 
 * Merged the root compose setup into one file: [architecture](project/architecture.md) and [decisions](project/decisions.md).
 

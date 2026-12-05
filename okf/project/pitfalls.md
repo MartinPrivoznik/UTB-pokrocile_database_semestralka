@@ -3,7 +3,7 @@ type: Playbook
 title: "Technical pitfalls"
 description: "Known traps in ASP.NET Core, MongoDB, the client and containers for this project."
 tags: [project, troubleshooting]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:38:42Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:51:06Z" }
 sources:
   - id: agents
     resource: "../../CLAUDE.md"
@@ -27,10 +27,8 @@ Traps expected or met in this project; the search behaviour was observed on the 
 | Fresh database without the unique index | Duplicate `beer_id`s are accepted | Create the indexes from `database/indexes.txt` |
 | `.env` files | .NET does not load them by itself | Load the file or set environment variables |
 | MongoDB text index | No Czech stemming | Keep styles and descriptions in English |
-| Czech names with the English text index | `$text` finds `Svijanský` but not `svijansky` or `medved` | The search endpoint adds a regular expression query that ignores diacritics |
-| `$text` matches whole words only | A fragment of a word does not match | The same second query finds parts of words |
-| `$text` inside `$or` with unindexed clauses | MongoDB rejects the query | Run the text and the regular expression query separately and join the results |
-| Very long search text | The generated regular expression could exceed MongoDB's limit and answer 500 | The query is limited to 100 characters |
+| Czech names with the English text index | `Svijanský` finds the beers but `svijansky` finds nothing, and `medved` finds nothing; `knezna` does match `Kněžna` | Type names with diacritics when demonstrating search |
+| Text search matches whole words | A fragment of a word does not match, also while typing in the live search | Demonstrate with whole words such as `hoppy`, `lager`, `IPA` |
 
 [^agents] General connection problems are in [setup and troubleshooting](../assignment/setup.md).
 
