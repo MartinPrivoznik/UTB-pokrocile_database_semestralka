@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/api/beers/B999"
+url: "{{baseUrl}}/api/beers/{{unknownId}}"
 method: GET
 scripts:
   - type: afterResponse

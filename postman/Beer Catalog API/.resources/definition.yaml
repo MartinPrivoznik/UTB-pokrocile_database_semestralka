@@ -1,4 +1,8 @@
 $kind: collection
-description: "Requests for all API endpoints with success and error cases. Run the folders in order: B99 is created, edited and deleted again, so the seed data stays unchanged."
+description: "Requests for all API endpoints with success and error cases. Run the folders in order: a temporary beer ({{newBeerId}}) is created, edited and deleted again, so the seed data stays unchanged."
 variables:
   baseUrl: http://localhost:3000
+  beerId: 24947500-91fe-4324-a1de-0750bfec4e29
+  breweryId: 59401c2e-e295-4fbe-ae93-297970e72d66
+  newBeerId: cc97fba0-c188-42b2-a442-e0d1b6fac2cf
+  unknownId: 9ce2dbe1-e884-45f8-800b-3ef5997d6074

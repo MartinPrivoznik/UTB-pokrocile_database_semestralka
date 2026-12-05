@@ -2,7 +2,7 @@
 
 Semester project for Advanced Database Systems, Tomas Bata University in Zlín.
 
-> Work in progress: the backend and client are not implemented yet.
+> Work in progress: the database is ready; the backend and client are not implemented yet.
 
 ## 1. Student and project
 
@@ -29,23 +29,25 @@ Web application for browsing and managing beers, searching them by name or descr
 
 | Field | Type | Description |
 |---|---|---|
-| `beer_id` | string | Own identifier, e.g. `B01` |
+| `beer_id` | string (GUID) | Own identifier |
 | `name` | string | Beer name |
 | `style` | string | Beer style, e.g. Lager, IPA, Stout |
 | `abv` | double | Alcohol by volume in percent |
-| `brewery_id` | int | Reference to a brewery |
+| `brewery_id` | string (GUID) | Reference to a brewery |
 | `description` | string | Free-text description |
 
 **Collection B: `breweries`**
 
 | Field | Type | Description |
 |---|---|---|
-| `brewery_id` | int | Own identifier, e.g. `101` |
+| `brewery_id` | string (GUID) | Own identifier |
 | `name` | string | Brewery name |
 | `city` | string | City |
 | `founded_year` | int | Year of foundation |
 
 **Common field:** `beers.brewery_id` → `breweries.brewery_id`
+
+The database is `beer_catalog`, with 17 beers from 8 existing Czech breweries. Beer facts (alcohol content, style, brewery) were collected from public sources in December 2026 and may differ between batches. Exports of both collections are in `database/`. Identifiers are GUIDs stored as lowercase text.
 
 ## 4. Text index
 
@@ -89,11 +91,23 @@ The search endpoint `GET /api/beers/search?query=...` runs this query with the u
 2. Start the API. The collection variable `baseUrl` defaults to `http://localhost:3000`.
 3. Send single requests, or run the whole collection in order with the Collection Runner.
 
-The collection has a successful request for every endpoint and error requests (400, 404, 409) where the endpoint returns them, and checks the returned status code. It creates a temporary beer `B99` and deletes it again.
+The collection has a successful request for every endpoint and error requests (400, 404, 409) where the endpoint returns them, and checks the returned status code. It creates a temporary beer and deletes it again; the ids it uses are collection variables.
 
 ## 6. How to run
 
-_To be completed once the backend and client exist._
+### Database
+
+Import both collections into your own cluster and create the text index (`mongoimport` and `mongosh` required, `MONGODB_URI` set to your connection string):
+
+```bash
+mongoimport --uri "$MONGODB_URI" --db beer_catalog --collection beers --jsonArray --file database/beers.json
+mongoimport --uri "$MONGODB_URI" --db beer_catalog --collection breweries --jsonArray --file database/breweries.json
+mongosh "$MONGODB_URI" --eval 'db.getSiblingDB("beer_catalog").beers.createIndex({ name: "text", description: "text" })'
+```
+
+### Backend and client
+
+_To be completed once they exist._
 
 ## Repository structure
 

@@ -1,0 +1,188 @@
+[{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17ed7"
+	},
+	"beer_id": "7452aaac-487b-4700-b2d9-24d8b042e650",
+	"name": "Bernard Bohemian Ale",
+	"style": "Strong ale",
+	"abv": 8.2,
+	"brewery_id": "b0db69a4-9fb4-4783-b32a-6c6c979693f8",
+	"description": "A strong top-fermented ale conditioned in the bottle."
+},
+{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17ed8"
+	},
+	"beer_id": "beff697d-460d-469b-86c6-9ef359b45e30",
+	"name": "Bernard Unfiltered Lager",
+	"style": "Pale lager",
+	"abv": 4.6,
+	"brewery_id": "b0db69a4-9fb4-4783-b32a-6c6c979693f8",
+	"description": "An unfiltered and unpasteurized pale lager."
+},
+{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17ed3"
+	},
+	"beer_id": "414ccfd3-bca3-49ef-b7ca-da3652f451dd",
+	"name": "Berounský medvěd Klepáček",
+	"style": "Semi-dark special",
+	"abv": 5.8,
+	"brewery_id": "4324be5a-0ea0-4bea-9493-e9c717c93077",
+	"description": "A 14 degree semi-dark bottom-fermented special beer with Saaz hops."
+},
+{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17ed4"
+	},
+	"beer_id": "5050f55d-4ed5-4590-bf30-ed746e6fe491",
+	"name": "Berounský medvěd Zlatý kůň",
+	"style": "Pale lager",
+	"abv": 4.2,
+	"brewery_id": "4324be5a-0ea0-4bea-9493-e9c717c93077",
+	"description": "An 11 degree Bohemian pilsner with Saaz hops."
+},
+{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17ed6"
+	},
+	"beer_id": "6259f71e-5ec1-4e78-8f3b-79f884666af7",
+	"name": "Budweiser Budvar Dark",
+	"style": "Dark lager",
+	"abv": 4.7,
+	"brewery_id": "fa5ba439-51d3-4ee8-8c5d-0d771d6576de",
+	"description": "A dark lager brewed with Munich, caramel and roasted malt."
+},
+{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17ed5"
+	},
+	"beer_id": "f4dc9931-99cf-4b67-9aaa-32dfa760d6b4",
+	"name": "Budweiser Budvar Original",
+	"style": "Pale lager",
+	"abv": 5.0,
+	"brewery_id": "fa5ba439-51d3-4ee8-8c5d-0d771d6576de",
+	"description": "A pale lager matured for 90 days."
+},
+{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17ecc"
+	},
+	"beer_id": "aa407b4d-e771-4e46-9b87-9cb2ab4e2ad6",
+	"name": "Gambrinus Original 10",
+	"style": "Pale lager",
+	"abv": 4.3,
+	"brewery_id": "59401c2e-e295-4fbe-ae93-297970e72d66",
+	"description": "A light Czech draught beer of 10 degrees Plato, brewed in Pilsen."
+},
+{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17eda"
+	},
+	"beer_id": "cfbe125a-73aa-4bf8-a0cb-f10af088de81",
+	"name": "Matuška California",
+	"style": "American Pale Ale",
+	"abv": 5.3,
+	"brewery_id": "856e696e-ec01-4ab7-b42b-72b5d27925d4",
+	"description": "A hoppy top-fermented pale ale with Citra and Cascade hops."
+},
+{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17edb"
+	},
+	"beer_id": "f6fa2386-fe43-4cf1-8317-ff677e524a1a",
+	"name": "Matuška Double IPA",
+	"style": "Double IPA",
+	"abv": 7.6,
+	"brewery_id": "856e696e-ec01-4ab7-b42b-72b5d27925d4",
+	"description": "A strong and hoppy double IPA with Citra, Amarillo, Ella and Sabro hops."
+},
+{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17ecb"
+	},
+	"beer_id": "24947500-91fe-4324-a1de-0750bfec4e29",
+	"name": "Pilsner Urquell",
+	"style": "Pale lager",
+	"abv": 4.4,
+	"brewery_id": "59401c2e-e295-4fbe-ae93-297970e72d66",
+	"description": "The original pale lager from Pilsen, first brewed in 1842 and hopped with Saaz hops."
+},
+{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17ecf"
+	},
+	"beer_id": "8313618a-71fd-449c-bdd8-97f7eb541ec1",
+	"name": "Svijanská Kněžna",
+	"style": "Dark lager",
+	"abv": 5.2,
+	"brewery_id": "15441a80-36b1-42f4-aba3-02658b3c8e6e",
+	"description": "A dark 13 degree special beer."
+},
+{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17ecd"
+	},
+	"beer_id": "50c90a0a-7a9f-452c-8ee0-28fc4fa920fc",
+	"name": "Svijanský Máz",
+	"style": "Pale lager",
+	"abv": 4.8,
+	"brewery_id": "15441a80-36b1-42f4-aba3-02658b3c8e6e",
+	"description": "The flagship 11 degree pale lager of the Svijany brewery."
+},
+{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17ece"
+	},
+	"beer_id": "ed462fe4-d8fd-400f-9467-034d9c9f0c80",
+	"name": "Svijanský Rytíř",
+	"style": "Pale lager",
+	"abv": 5.0,
+	"brewery_id": "15441a80-36b1-42f4-aba3-02658b3c8e6e",
+	"description": "A 12 degree pale lager with additional cold hopping."
+},
+{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17ed2"
+	},
+	"beer_id": "e2e5a033-379c-48cd-8c81-9e660f20bfa2",
+	"name": "Volt Baterka",
+	"style": "American IPA",
+	"abv": 6.2,
+	"brewery_id": "b7f9a39d-9a25-4d97-8521-2027fcc39e83",
+	"description": "A hoppy 15 degree American IPA with Cascade and Citra hops."
+},
+{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17ed0"
+	},
+	"beer_id": "984be2ba-4f08-4792-b925-801aaa476cc7",
+	"name": "Volt Jiskra",
+	"style": "Pale lager",
+	"abv": 4.3,
+	"brewery_id": "b7f9a39d-9a25-4d97-8521-2027fcc39e83",
+	"description": "An 11 degree pale lager with Saaz, Northern Brewer and Bohemie hops."
+},
+{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17ed1"
+	},
+	"beer_id": "af2b3b6a-eeb2-4799-85cd-1977c9d7735f",
+	"name": "Volt Pozitron",
+	"style": "Dark lager",
+	"abv": 5.0,
+	"brewery_id": "b7f9a39d-9a25-4d97-8521-2027fcc39e83",
+	"description": "A 12 degree dark lager with Kazbek and Sladek hops."
+},
+{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17ed9"
+	},
+	"beer_id": "5727ac79-fc27-43ad-aff0-4362a198fa6c",
+	"name": "Únětické pivo 10°",
+	"style": "Pale lager",
+	"abv": 4.1,
+	"brewery_id": "eebfcda2-bcba-4799-b0c9-ad4c102b006b",
+	"description": "An unfiltered light draught beer of 10 degrees Plato."
+}]
+

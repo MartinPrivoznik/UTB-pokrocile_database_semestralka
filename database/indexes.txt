@@ -1,0 +1,2 @@
+// Text index on collection beers (database beer_catalog), run in mongosh
+db.beers.createIndex({ name: "text", description: "text" })

@@ -1,0 +1,73 @@
+[{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17ec7"
+	},
+	"brewery_id": "fa5ba439-51d3-4ee8-8c5d-0d771d6576de",
+	"name": "Budějovický Budvar",
+	"city": "České Budějovice",
+	"founded_year": 1895
+},
+{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17ec6"
+	},
+	"brewery_id": "4324be5a-0ea0-4bea-9493-e9c717c93077",
+	"name": "Pivovar Berounský medvěd",
+	"city": "Beroun",
+	"founded_year": 1998
+},
+{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17eca"
+	},
+	"brewery_id": "856e696e-ec01-4ab7-b42b-72b5d27925d4",
+	"name": "Pivovar Matuška",
+	"city": "Broumy",
+	"founded_year": 2009
+},
+{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17ec4"
+	},
+	"brewery_id": "15441a80-36b1-42f4-aba3-02658b3c8e6e",
+	"name": "Pivovar Svijany",
+	"city": "Svijany",
+	"founded_year": 1564
+},
+{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17ec5"
+	},
+	"brewery_id": "b7f9a39d-9a25-4d97-8521-2027fcc39e83",
+	"name": "Pivovar Volt",
+	"city": "Jablonec nad Nisou",
+	"founded_year": 2017
+},
+{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17ec3"
+	},
+	"brewery_id": "59401c2e-e295-4fbe-ae93-297970e72d66",
+	"name": "Plzeňský Prazdroj",
+	"city": "Plzeň",
+	"founded_year": 1842
+},
+{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17ec8"
+	},
+	"brewery_id": "b0db69a4-9fb4-4783-b32a-6c6c979693f8",
+	"name": "Rodinný pivovar Bernard",
+	"city": "Humpolec",
+	"founded_year": 1597
+},
+{
+	"_id": {
+		"$oid": "6b142896d69998b5bbb17ec9"
+	},
+	"brewery_id": "eebfcda2-bcba-4799-b0c9-ad4c102b006b",
+	"name": "Únětický pivovar",
+	"city": "Únětice",
+	"founded_year": 1710
+}]
+

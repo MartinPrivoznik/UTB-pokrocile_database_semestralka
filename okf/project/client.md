@@ -3,7 +3,7 @@ type: Reference
 title: "Beer Catalog client"
 description: "The planned screens of the React client and how they use the API."
 tags: [project, client]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T14:53:03Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:07:50Z" }
 sources:
   - id: agents
     resource: "../../CLAUDE.md"
@@ -22,6 +22,8 @@ React, TypeScript, Vite and Tailwind CSS. Not scaffolded yet.[^agents]
 
 After add, edit or delete the client returns to Home and reloads the data. API errors are shown on screen.[^agents]
 
-How the client reaches the API during development (proxy or CORS) is not decided yet.
+A new beer gets its `beer_id` from `crypto.randomUUID()`, so the user does not type a GUID.
+
+During development the client reaches the API through the Vite proxy, so no CORS setup is needed.
 
 [^agents]: Agent instructions (CLAUDE.md)

@@ -3,7 +3,7 @@ type: Decision Log
 title: "Project decisions"
 description: "Decisions made by the owner, with reasons where they are known."
 tags: [project, decisions]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:01:34Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:11:53Z" }
 ---
 
 All entries are as of 2026-12-05. A reason is given only where it is known.
@@ -20,4 +20,11 @@ All entries are as of 2026-12-05. A reason is given only where it is known.
 | Knowledge base in OKF inside the repository | Chosen by the owner |
 | Repository is self-contained: no links to or mentions of files outside it | Chosen by the owner |
 | Only the owner commits and pushes | The owner reviews changes first |
+| Database name `beer_catalog` | Proposed by the agent, accepted by the owner |
+| Data describes existing Czech breweries and real beers, nothing invented | Chosen by the owner |
+| Required beer fields: `beer_id`, `name`, `abv` (0–70), `brewery_id` (existing); `style` and `description` optional | Proposed by the agent, accepted by the owner |
+| Bonuses: brewery existence check and `GET /api/beers/{id}/full` with `$lookup` | Proposed by the agent, accepted by the owner |
+| Client reaches the API through the Vite proxy in development | Avoids CORS setup; proposed by the agent, accepted by the owner |
+| `beer_id` and `brewery_id` are GUIDs, replacing ids like `B01` and `101` | Chosen by the owner |
+| GUIDs stored as lowercase strings; the client generates new `beer_id`s | Readable in exports and URLs, and the duplicate-id 409 stays testable; proposed by the agent |
 | Teacher's contact and course materials are not published | The repository is public; proposed by the agent |

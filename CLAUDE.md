@@ -76,7 +76,7 @@ This repository is public and is also the submitted work. Never add secrets, cou
 
 ## Current state
 
-Only the skeleton, the Postman collection and the OKF bundle exist: `backend/`, `client/` and `database/` hold placeholders, and neither project is scaffolded. **Do not create the .NET or React project until asked.** Remove a folder's `.gitkeep` once it has real content.
+The database is ready: Atlas database `beer_catalog` (17 beers, 8 breweries, text index), exported to `database/`. The Postman collection and OKF bundle exist. `backend/` and `client/` are not scaffolded. **Do not create the .NET or React project until asked.** Remove a folder's `.gitkeep` once it has real content.
 
 ## Architecture
 
@@ -90,36 +90,42 @@ The data model, text index and endpoint list are defined in `README.md` (section
 
 ## API contract
 
-Exactly two collections, at least 5 documents each, and one text index (`beers`: `name`, `description`). Seed data is in English.
+Exactly two collections, at least 5 documents each, and one text index (`beers`: `name`, `description`). Database `beer_catalog`. Data describes real Czech breweries and beers; never invent facts. Styles and descriptions are in English, names stay Czech.
+
+`beer_id` and `brewery_id` are GUIDs stored as lowercase strings (not BSON UUID). The client generates `beer_id` for a new beer (`crypto.randomUUID()`).
+
+Validation decided by the owner: `beer_id`, `name`, `abv` (number 0–70) and `brewery_id` (existing brewery) are required; `style` and `description` are optional. Bonus to implement: `GET /api/beers/{id}/full` with `$lookup`. In development the client reaches the API through the Vite proxy (no CORS).
 
 | Endpoint                                                              | Statuses                                             |
 | --------------------------------------------------------------------- | ---------------------------------------------------- |
 | `GET /api/beers`                                                      | 200, 500                                             |
 | `GET /api/beers/search?query=` (`$text`, sorted by `textScore`)       | 200 (also for `[]`), 400 missing or blank query, 500 |
 | `GET /api/beers/{id}`                                                 | 200, 404, 500                                        |
-| `GET /api/breweries/{id}`                                             | 200, 400 non-numeric id, 404, 500                    |
+| `GET /api/breweries/{id}`                                             | 200, 400 non-GUID id, 404, 500                       |
 | `POST /api/beers`                                                     | 201, 400, 409 duplicate `beer_id`, 500               |
 | `PUT /api/beers/{id}` (changes only the fields sent, never `beer_id`) | 200, 400, 404, 500                                   |
 | `DELETE /api/beers/{id}`                                              | 200, 404, 500                                        |
 
 - Errors are JSON: `{ "error": "..." }` or `{ "errors": ["..."] }`.
 - Documents are addressed by `beer_id` / `brewery_id`, not `_id`.
+- POST rejects a `beer_id` or `brewery_id` that is not a GUID with 400. A non-GUID beer id in a URL is simply not found (404).
 - POST and PUT also verify that the referenced brewery exists.
 
 ## API testing: Postman
 
-The API is tested and demonstrated at the defense with Postman. `postman/Beer Catalog API/` is a Postman collection stored as YAML files: one folder per group, one `*.request.yaml` per request, and `.resources/definition.yaml` for descriptions and the `baseUrl` variable. It has a success request for every endpoint and 400, 404 and 409 requests where the endpoint returns them (500 is not covered); each request asserts its status code. Postman is used only locally, on these files; `postman/.postman/resources.yaml` is its manifest of local resources. Keep the collection up to date continuously, in the same task as each API change.
+The API is tested and demonstrated at the defense with Postman. `postman/Beer Catalog API/` is a Postman collection stored as YAML files: one folder per group, one `*.request.yaml` per request, and `.resources/definition.yaml` for descriptions and the variables (`baseUrl` and the test ids). It has a success request for every endpoint and 400, 404 and 409 requests where the endpoint returns them (500 is not covered); each request asserts its status code. Postman is used only locally, on these files; `postman/.postman/resources.yaml` is its manifest of local resources. Keep the collection up to date continuously, in the same task as each API change.
 
 - Changes to endpoints, URLs, parameters, request or response bodies, validation, status codes, seed data or `PORT` all require a matching change here.
 - Edit the YAML files directly, following the layout of the existing ones, and keep the "Testing with Postman" part of `README.md` accurate.
 - When the backend can be run, check the changed requests against it. If you could not, say so in the summary.
-- The requests expect this from the seed data: beer `B01` and brewery `101` exist; beers `B98`, `B99`, `B999` and brewery `999` do not; `hoppy` matches at least one beer and `xyzabc` none.
-- Folders run in order: `B99` is created, edited and deleted, so a full run leaves the data unchanged. Keep it that way.
+- The collection variables `beerId` and `breweryId` must exist in the seed data, `newBeerId` and `unknownId` must not; `hoppy` matches at least one beer and `xyzabc` none.
+- Folders run in order: the beer `newBeerId` is created, edited and deleted, so a full run leaves the data unchanged. Keep it that way.
 - The PUT 400 case sends a negative `abv`, so validation must reject it.
 
 ## ASP.NET Core pitfalls
 
-- An `{id:int}` route constraint turns `/api/breweries/abc` into 404. Take the id as `string` and parse it to return 400.
+- An `{id:guid}` route constraint turns `/api/breweries/abc` into 404. Take the id as `string` and use `Guid.TryParse` to return 400.
+- Ids are matched as text, so convert a parsed GUID with `ToString()` (lowercase) before querying.
 - Binding failures (bad JSON, wrong type, missing required query parameter) give a default 400 without the JSON shape above. Bind nullable values and validate in the handler.
 - Field names are snake_case in both BSON and JSON; map both explicitly.
 
@@ -132,4 +138,10 @@ The API is tested and demonstrated at the defense with Postman. `postman/Beer Ca
 
 ## Commands
 
-No build, run or test commands exist yet. API tests are run from Postman (Collection Runner) against the running backend.
+No build, run or test commands exist yet. After data changes in Atlas, re-export both collections (`MONGODB_URI` set):
+
+```bash
+mongoexport --uri "$MONGODB_URI" --db beer_catalog --collection beers --jsonArray --pretty --sort '{"name":1}' --out database/beers.json
+mongoexport --uri "$MONGODB_URI" --db beer_catalog --collection breweries --jsonArray --pretty --sort '{"name":1}' --out database/breweries.json
+```
+ API tests are run from Postman (Collection Runner) against the running backend.

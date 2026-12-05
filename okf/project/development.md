@@ -3,7 +3,7 @@ type: Playbook
 title: "Development setup and conventions"
 description: "Configuration, code style, Git rules and documentation duties."
 tags: [project, development]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T14:53:03Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:07:43Z" }
 sources:
   - id: agents
     resource: "../../CLAUDE.md"
@@ -32,7 +32,7 @@ sources:
 | `DB_NAME` | Database name |
 | `PORT` | API port, 3000 |
 
-.NET does not load `.env` files by itself.[^agents] The database name is not decided yet. Atlas setup steps are in [setup and troubleshooting](../assignment/setup.md).
+.NET does not load `.env` files by itself.[^agents] The database is `beer_catalog`. Atlas setup steps are in [setup and troubleshooting](../assignment/setup.md).
 
 # Commands
 

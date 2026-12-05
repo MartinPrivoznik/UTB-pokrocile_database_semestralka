@@ -3,7 +3,7 @@ type: API Endpoint
 title: "Beer Catalog API"
 description: "The endpoints of the project API with status codes and behaviour."
 tags: [project, api]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T14:53:03Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:11:53Z" }
 sources:
   - id: readme
     resource: "../../README.md"
@@ -20,7 +20,7 @@ Base URL in development: `http://localhost:3000`. The API is not implemented yet
 | `GET /api/beers` | All beers | 200, 500 |
 | `GET /api/beers/search?query=` | Text search with `$text`, sorted by `textScore` | 200 (also for `[]`), 400 missing or blank query, 500 |
 | `GET /api/beers/{id}` | One beer by `beer_id` | 200, 404, 500 |
-| `GET /api/breweries/{id}` | One brewery by `brewery_id` | 200, 400 non-numeric id, 404, 500 |
+| `GET /api/breweries/{id}` | One brewery by `brewery_id` | 200, 400 non-GUID id, 404, 500 |
 | `POST /api/beers` | Add a beer | 201, 400, 409 duplicate `beer_id`, 500 |
 | `PUT /api/beers/{id}` | Change only the fields sent, never `beer_id` | 200, 400, 404, 500 |
 | `DELETE /api/beers/{id}` | Delete a beer | 200, 404, 500 |
@@ -36,16 +36,16 @@ Base URL in development: `http://localhost:3000`. The API is not implemented yet
 
 ```json
 {
-  "beer_id": "B99",
+  "beer_id": "cc97fba0-c188-42b2-a442-e0d1b6fac2cf",
   "name": "Test Beer",
   "style": "Lager",
   "abv": 4.5,
-  "brewery_id": 101,
+  "brewery_id": "59401c2e-e295-4fbe-ae93-297970e72d66",
   "description": "Temporary beer created from Postman."
 }
 ```
 
-Exact validation ranges and error messages are not decided yet. General rules from the assignment are in [REST API](../assignment/rest-api.md).
+Required on creation: `beer_id`, `name`, `abv` (number 0–70) and `brewery_id` (existing brewery); `style` and `description` are optional. Both ids must be GUIDs (400 otherwise); the client generates the `beer_id`. A non-GUID beer id in a URL answers 404. The bonus endpoint `GET /api/beers/{id}/full` (beer joined with its brewery by `$lookup`) is planned. The wording of error messages is not decided yet. General rules from the assignment are in [REST API](../assignment/rest-api.md).
 
 [^readme]: README
 [^agents]: Agent instructions (CLAUDE.md)

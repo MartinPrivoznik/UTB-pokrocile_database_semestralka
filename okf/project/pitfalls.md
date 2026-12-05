@@ -3,22 +3,26 @@ type: Playbook
 title: "Technical pitfalls"
 description: "Known traps in ASP.NET Core and MongoDB for this project."
 tags: [project, troubleshooting]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T14:53:03Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T15:11:53Z" }
 sources:
   - id: agents
     resource: "../../CLAUDE.md"
     title: "Agent instructions (CLAUDE.md)"
 ---
 
-These are expected traps recorded before implementation.
+These are expected traps; the search behaviour was observed on the seed data.
 
 | Pitfall | Consequence | What to do |
 |---|---|---|
-| `{id:int}` route constraint | `/api/breweries/abc` answers 404 instead of 400 | Take the id as `string` and parse it |
+| `{id:guid}` route constraint | `/api/breweries/abc` answers 404 instead of 400 | Take the id as `string` and use `Guid.TryParse` |
+| GUIDs stored as text | An upper-case GUID matches nothing | Query with the parsed `Guid.ToString()`, which is lowercase |
+| `UUID().toString()` in `mongosh` | Returns unreadable bytes, not the GUID text | Use `crypto.randomUUID()` |
 | Framework binding failures (bad JSON, wrong type, missing query parameter) | Default 400 without the project's JSON error shape | Bind nullable values and validate in the handler |
 | snake_case field names | C# property names do not match BSON or JSON | Map both explicitly |
 | `.env` files | .NET does not load them by itself | Load the file or set environment variables |
-| MongoDB text index | No Czech stemming | Keep seed data in English |
+| MongoDB text index | No Czech stemming | Keep styles and descriptions in English |
+| Czech names with the English text index | `Svijanský` finds the beers but `svijansky` finds nothing, and `medved` finds nothing; `knezna` does match `Kněžna` | Type names with diacritics when demonstrating search |
+| Text search matches whole words | A fragment of a word does not match | Demonstrate with whole words such as `hoppy`, `lager`, `IPA` |
 
 [^agents] General connection problems are in [setup and troubleshooting](../assignment/setup.md).
 

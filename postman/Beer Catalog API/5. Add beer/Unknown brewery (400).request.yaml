@@ -7,11 +7,11 @@ body:
   type: json
   content: |-
     {
-      "beer_id": "B98",
+      "beer_id": "{{unknownId}}",
       "name": "Test Beer",
       "style": "Lager",
       "abv": 4.5,
-      "brewery_id": 999,
+      "brewery_id": "{{unknownId}}",
       "description": "Temporary beer created from Postman."
     }
 scripts:
