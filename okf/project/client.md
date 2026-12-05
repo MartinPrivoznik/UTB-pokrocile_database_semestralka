@@ -3,7 +3,7 @@ type: Reference
 title: "Beer Catalog client"
 description: "The design, screens and API use of the React client."
 tags: [project, client]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:29:31Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:38:42Z" }
 sources:
   - id: agents
     resource: "../../CLAUDE.md"
@@ -27,7 +27,7 @@ ui  -->  hooks  -->  api  -->  domain
 
 | Screen or action | Behaviour | Requests |
 |---|---|---|
-| Home | Grid of beer cards with brewery names; search field; click a beer for Details; New button | `GET /api/beers`, `GET /api/beers/search`, `GET /api/breweries` |
+| Home | Grid of beer cards with brewery names; search while typing (300 ms debounce, no button); click a beer for Details; New button | `GET /api/beers`, `GET /api/beers/search`, `GET /api/breweries` |
 | Details | The beer and its brewery; Edit and Delete (route `/beers/:id`) | `GET /api/beers/{id}`, `GET /api/breweries/{brewery_id}` |
 | New | Empty form with a brewery selection | `GET /api/breweries`, `POST /api/beers` |
 | Edit | Changes the selected beer | `PUT /api/beers/{id}` |

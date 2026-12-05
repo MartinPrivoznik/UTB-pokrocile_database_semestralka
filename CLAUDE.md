@@ -101,7 +101,7 @@ Validation decided by the owner: `beer_id`, `name`, `abv` (number 0–70) and `b
 | Endpoint                                                              | Statuses                                             |
 | --------------------------------------------------------------------- | ---------------------------------------------------- |
 | `GET /api/beers`                                                      | 200, 500                                             |
-| `GET /api/beers/search?query=` (`$text`, sorted by `textScore`)       | 200 (also for `[]`), 400 missing or blank query, 500 |
+| `GET /api/beers/search?query=` (see "Search" below)                   | 200 (also for `[]`), 400 missing/blank/too long, 500 |
 | `GET /api/beers/{id}`                                                 | 200, 404, 500                                        |
 | `GET /api/breweries` (bonus, for the client's brewery selection)      | 200, 500                                             |
 | `GET /api/breweries/{id}`                                             | 200, 400 non-GUID id, 404, 500                       |
@@ -114,6 +114,7 @@ Validation decided by the owner: `beer_id`, `name`, `abv` (number 0–70) and `b
 - Documents are addressed by `beer_id` / `brewery_id`, not `_id`.
 - POST rejects a `beer_id` or `brewery_id` that is not a GUID with 400. A non-GUID beer id in a URL is simply not found (404).
 - POST and PUT also verify that the referenced brewery exists.
+- Search (decided by the owner: parts of words, diacritics ignored): first `$text` sorted by `textScore`, as the assignment requires, then beers found only by regular expressions on `name` and `description`, sorted by name. Keep the `$text` query. A query has at most 100 characters.
 
 ## API testing: Postman
 
@@ -128,7 +129,7 @@ The API is tested and demonstrated at the defense with Postman. `postman/Beer Ca
 
 ## Client behavior
 
-- Home: loads all beers, search field calling the search endpoint, click a beer for Details, New button.
+- Home: loads all beers, search field calling the search endpoint while the user types (debounced), click a beer for Details, New button.
 - Details: the beer plus its brewery (two requests, linked by `brewery_id`), Edit and Delete with confirmation.
 - New opens an empty form. After add, edit or delete, return to Home and reload the data.
 - API errors are shown on screen. The client adapts to Problem Details: show every message in `errors` if present, otherwise `detail`, otherwise `title`; do not depend on the exact key names in `errors`.

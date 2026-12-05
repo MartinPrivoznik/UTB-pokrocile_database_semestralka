@@ -1,21 +1,19 @@
-import { useCallback, useState } from 'react'
+import { useCallback } from 'react'
 import { getBeers, searchBeers } from '../api/beerApi.ts'
-import { getBreweries } from '../api/breweryApi.ts'
+import { useBreweries } from './useBreweries.ts'
 import { useLoad } from './useLoad.ts'
 
-// The list on the Home page: all beers, or the result of a search.
-export function useBeers() {
-  // An object, so that searching for the same text again sends a new request.
-  const [search, setSearch] = useState({ query: '' })
+// The list on the Home page: all beers, or the result of a search when there is a query.
+export function useBeers(query: string) {
+  const load = useCallback(() => (query ? searchBeers(query) : getBeers()), [query])
+  const beers = useLoad(load)
+  // Loaded separately, so typing in the search field does not load the breweries again.
+  const breweries = useBreweries()
 
-  const load = useCallback(async () => {
-    const query = search.query.trim()
-    const [beers, breweries] = await Promise.all([
-      query ? searchBeers(query) : getBeers(),
-      getBreweries(),
-    ])
-    return { beers, breweries }
-  }, [search])
-
-  return { ...useLoad(load), search: (query: string) => setSearch({ query }) }
+  return {
+    beers: beers.data,
+    breweries: breweries.data,
+    errors: beers.errors.length > 0 ? beers.errors : breweries.errors,
+    loading: beers.loading || breweries.loading,
+  }
 }

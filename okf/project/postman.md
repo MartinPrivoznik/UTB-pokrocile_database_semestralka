@@ -3,7 +3,7 @@ type: Playbook
 title: "Postman collection"
 description: "Layout, requests, test data expectations and use of the Beer Catalog API collection."
 tags: [project, postman, testing]
-generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:25:50Z" }
+generated: { by: "claude-code/claude-sonnet-5-5", at: "2026-12-05T16:38:42Z" }
 sources:
   - id: collection
     resource: "../../postman/Beer%20Catalog%20API/.resources/definition.yaml"
@@ -19,7 +19,7 @@ sources:
     title: "README"
 ---
 
-Postman is used to test the API and to demonstrate it at the defense. It is used only locally, on the files in the repository.[^agents] The collection **Beer Catalog API** has 21 requests in 7 folders.[^collection] On 2026-12-05 all requests returned the expected status when replayed against the API by a script; they have not been run in the Postman application.
+Postman is used to test the API and to demonstrate it at the defense. It is used only locally, on the files in the repository.[^agents] The collection **Beer Catalog API** has 24 requests in 7 folders.[^collection] On 2026-12-05 all requests returned the expected status when replayed against the API by a script; they have not been run in the Postman application.
 
 # Layout
 
@@ -75,8 +75,11 @@ Requests with a body add `headers` (`Content-Type: application/json`) and `body`
 | 3. Brewery detail | Unknown brewery (404) | `GET /api/breweries/{{unknownId}}` |  | 404 |
 | 3. Brewery detail | Malformed id (400) | `GET /api/breweries/abc` |  | 400 |
 | 4. Text search | Matching term (200) | `GET /api/beers/search?query=hoppy` |  | 200 |
+| 4. Text search | Part of a word (200) | `GET /api/beers/search?query=gamb` | also asserts a Gambrinus beer | 200 |
+| 4. Text search | Without diacritics (200) | `GET /api/beers/search?query=medved` | also asserts a medvěd beer | 200 |
 | 4. Text search | No match (200) | `GET /api/beers/search?query=xyzabc` | also asserts `[]` | 200 |
 | 4. Text search | Missing query (400) | `GET /api/beers/search` |  | 400 |
+| 4. Text search | Too long query (400) | `GET /api/beers/search?query=aaa…` (101 characters) |  | 400 |
 | 5. Add beer | New beer (201) | `POST /api/beers` | `newBeerId`, `breweryId` | 201 |
 | 5. Add beer | Duplicate beer_id (409) | `POST /api/beers` | `newBeerId` again | 409 |
 | 5. Add beer | Empty body (400) | `POST /api/beers` | `{}` | 400 |

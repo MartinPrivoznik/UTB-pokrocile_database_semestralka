@@ -70,7 +70,18 @@ db.beers.find(
 ).sort({ score: { $meta: "textScore" } })
 ```
 
-The search endpoint `GET /api/beers/search?query=...` runs this query with the user's search term and returns the matching beers ordered by relevance.
+The search endpoint `GET /api/beers/search?query=...` runs this query with the user's search term and returns the matching beers ordered by relevance (`textScore`).
+
+The text index matches only whole words. The endpoint therefore runs a second query with regular expressions and adds the beers found only by it, sorted by name, after the text index results (without a `score`). This second query finds parts of words and ignores diacritics and letter case; every word of the search term has to occur in `name` or `description`. For `gamb` it is:
+
+```js
+db.beers.find({ $or: [
+  { name: /g[aáä]mb/i },
+  { description: /g[aáä]mb/i }
+] })
+```
+
+Regular expressions like these cannot use the text index and check every document, which is fine for a catalog of this size.
 
 Besides the text index, a unique index on `beer_id` prevents two beers with the same identifier:
 
@@ -83,7 +94,7 @@ db.beers.createIndex({ beer_id: 1 }, { unique: true, name: "beer_id_unique" })
 | Method | URL | Description |
 |---|---|---|
 | GET | `/api/beers` | All beers |
-| GET | `/api/beers/search?query=...` | Text search in beers |
+| GET | `/api/beers/search?query=...` | Search in beer names and descriptions, also by parts of words; at most 100 characters |
 | GET | `/api/beers/{id}` | One beer by `beer_id` |
 | GET | `/api/breweries` | Bonus: all breweries, for the brewery selection in the client |
 | GET | `/api/breweries/{id}` | One brewery by `brewery_id` |
@@ -206,7 +217,7 @@ docker compose up --build
 
 ### Check that it works
 
-- The Home page lists the beers, and searching for `hoppy` returns matching ones.
+- The Home page lists the beers, and typing `gamb` or `medved` in the search field narrows the list while you type.
 - `http://localhost:3000/api/beers` returns JSON, in both ways of running.
 - The Postman collection runs against `http://localhost:3000` (see [Testing with Postman](#testing-with-postman)).
 

@@ -4,7 +4,7 @@ Technical instructions for the web client of Beer Catalog. Repository-wide rules
 
 ## Current state
 
-Implemented. On 2026-12-05 the walkthrough (list, search, details, add, edit, delete, API messages, API not running) passed in headless Chrome against `npm run dev` and against Docker Compose.
+Implemented, with live search. On 2026-12-05 the walkthrough (list, search, details, add, edit, delete, API messages, API not running) passed in headless Chrome against `npm run dev` and against Docker Compose.
 
 ## Goal
 
@@ -52,11 +52,12 @@ client/src/
 
 | Route | Page | Requests |
 |---|---|---|
-| `/` | Home: search field, New button, grid of clickable cards (name, brewery, style, ABV) | `GET /api/beers`, `GET /api/beers/search`, `GET /api/breweries` |
+| `/` | Home: live search field, New button, grid of clickable cards (name, brewery, style, ABV) | `GET /api/beers`, `GET /api/beers/search`, `GET /api/breweries` |
 | `/beers/:id` | Details of the beer and its brewery; Edit switches to a prefilled form; Delete opens a confirmation modal | `GET /api/beers/{id}`, `GET /api/breweries/{brewery_id}`, `PUT`, `DELETE`; `GET /api/breweries` for the form |
 | `/beers/new` | Empty form | `GET /api/breweries`, `POST /api/beers` |
 
-- Search runs on submit; an empty field loads all beers again, no result shows a "not found" message.
+- Search runs while typing, 300 ms after the last key (`useDebouncedValue`); there is no search button. An empty field loads all beers again, no result shows a "not found" message.
+- While a search runs, the previous cards stay on screen and a small loader shows in the search field. Breweries are loaded once per visit of Home, not per search.
 - After add, edit or delete navigate to `/`; the page loads fresh data when it opens.
 - Details uses the two separate requests required by the assignment, not `/full`.
 - UI texts are in English. Light color scheme only.

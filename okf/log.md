@@ -2,6 +2,8 @@
 
 ## 2026-12-05
 
+* Search now runs while typing, finds parts of words and ignores diacritics: [API](project/api.md), [client](project/client.md), [Postman collection](project/postman.md), [pitfalls](project/pitfalls.md) and [decisions](project/decisions.md).
+
 * Merged the root compose setup into one file: [architecture](project/architecture.md) and [decisions](project/decisions.md).
 
 * The whole application now runs on port 3000 from nested compose files: [architecture](project/architecture.md), [development](project/development.md), [client](project/client.md), [pitfalls](project/pitfalls.md), [decisions](project/decisions.md) and [progress](project/progress.md).
