@@ -104,20 +104,36 @@ The collection has a successful request for every endpoint and error requests (4
 
 ## 6. How to run
 
-### Database
+The whole project (backend and client) can be started [with Docker](#option-a-with-docker-compose) or [without it](#option-b-without-docker). Steps 1 and 2 are the same for both.
 
-Import both collections into your own cluster and create the indexes (`mongoimport` and `mongosh` required, `MONGODB_URI` set to your connection string):
+| Way of running | Needed | Application address |
+|---|---|---|
+| With Docker | Docker with Docker Compose 2.24 or newer | `http://localhost:3000` |
+| Without Docker | .NET 10 SDK, Node.js 22.22 or newer (with npm) | `http://localhost:5173` |
+
+Both also need a MongoDB Atlas cluster. Run the commands from the repository root unless a step says otherwise.
+
+### Step 1: Database
+
+Skip this step if you connect to a cluster that already holds the `beer_catalog` database.
+
+1. In Atlas, create a database user and allow your IP address under Network Access.
+2. Import both collections into the empty database and create the indexes. This needs [MongoDB Database Tools](https://www.mongodb.com/docs/database-tools/) (`mongoimport`) and [`mongosh`](https://www.mongodb.com/docs/mongodb-shell/); the commands are for a Bash-like shell:
 
 ```bash
+export MONGODB_URI="your_mongodb_connection_string"
+
 mongoimport --uri "$MONGODB_URI" --db beer_catalog --collection beers --jsonArray --file database/beers.json
 mongoimport --uri "$MONGODB_URI" --db beer_catalog --collection breweries --jsonArray --file database/breweries.json
 mongosh "$MONGODB_URI" --eval 'db.getSiblingDB("beer_catalog").beers.createIndex({ name: "text", description: "text" })'
 mongosh "$MONGODB_URI" --eval 'db.getSiblingDB("beer_catalog").beers.createIndex({ beer_id: 1 }, { unique: true, name: "beer_id_unique" })'
 ```
 
-### Configuration
+The same can be done in MongoDB Compass: import the two JSON files and run the commands from `database/indexes.txt` in its shell.
 
-Needed for every way of running the application. Create the configuration file and put your connection string in it:
+### Step 2: Configuration
+
+Create `backend/.env` from the template and put your connection string in it:
 
 ```bash
 cp backend/.env.example backend/.env
@@ -129,44 +145,88 @@ cp backend/.env.example backend/.env
 | `DB_NAME` | Database name, `beer_catalog` |
 | `PORT` | Port of the API, `3000` (the client expects this value) |
 
-### Whole application with Docker
+The file holds a password and is ignored by Git.
 
-Needs only Docker (Docker Compose 2.24 or newer). From the repository root:
+### Option A: With Docker Compose
+
+Nothing else has to be installed. From the repository root:
 
 ```bash
 docker compose up --build
 ```
 
-Open `http://localhost:3000`. The client is served there and forwards `/api` to the backend container, so the API is on the same address (for example `http://localhost:3000/api/beers`, also used by Postman). Stop it with `Ctrl+C`; `docker compose down` removes the containers.
+The first run takes longer, because the images are downloaded and built. Then open **`http://localhost:3000`**.
 
-### Without Docker
+| Service | Content |
+|---|---|
+| `client` | nginx serving the built React application on port 3000 and forwarding `/api` to the backend |
+| `api` | The ASP.NET Core API, reachable through the client, for example `http://localhost:3000/api/beers` |
 
-Backend (.NET 10 SDK), from the `backend` folder:
+The root `docker-compose.yml` is built from `client/docker-compose.yml` and `backend/docker-compose.yml`.
+
+| Task | Command |
+|---|---|
+| Start in the background | `docker compose up --build -d` |
+| Show the logs | `docker compose logs -f` |
+| Stop and remove the containers | `docker compose down` (after `Ctrl+C` if running in the foreground) |
+
+Keep `--build`, so that the containers contain the current code.
+
+### Option B: Without Docker
+
+Use two terminals and keep both running.
+
+**Terminal 1, backend:**
 
 ```bash
+cd backend
 dotnet run --project BeerCatalog.Api
 ```
 
-The API listens on `http://localhost:3000`; try `http://localhost:3000/api/beers`. The solution `BeerCatalog.slnx` can also be opened in an IDE.
+Wait for `Now listening on: http://localhost:3000`. The solution `backend/BeerCatalog.slnx` can also be opened and started in an IDE.
 
-Client (Node.js 22.22 or newer), in a second terminal from the `client` folder:
+**Terminal 2, client:**
 
 ```bash
+cd client
 npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`. The development server forwards requests starting with `/api` to the backend.
+Open **`http://localhost:5173`**. The development server forwards requests starting with `/api` to the backend. Stop each part with `Ctrl+C`.
 
-The backend alone can also run in Docker: `docker compose up --build` from the `backend` folder.
+### Only the backend in Docker
+
+For work on the client, the API alone can run in a container instead of terminal 1, on the same port:
+
+```bash
+cd backend
+docker compose up --build
+```
+
+### Check that it works
+
+- The Home page lists the beers, and searching for `hoppy` returns matching ones.
+- `http://localhost:3000/api/beers` returns JSON, in both ways of running.
+- The Postman collection runs against `http://localhost:3000` (see [Testing with Postman](#testing-with-postman)).
+
+### Troubleshooting
+
+| Problem | Solution |
+|---|---|
+| `MONGODB_URI is missing` | Create `backend/.env` (step 2) |
+| `Could not connect to MongoDB` | Check the connection string, the database user and the allowed IP address in Atlas |
+| Port 3000 is already in use | Only one of these can run at a time: the whole application in Docker, the backend in Docker, or `dotnet run` |
+| "The API is not reachable" in the client | Check that the backend is running; right after the start, wait a few seconds and reload the page |
+| `dotnet` does not find a suitable SDK | Install the .NET 10 SDK; `backend/global.json` requires it |
 
 ## Repository structure
 
 ```
-backend/    ASP.NET Core Minimal API
-client/     React client
-docker-compose.yml  starts the whole application from the compose files of backend/ and client/
-database/   JSON exports of both collections and indexes.txt
-okf/        Knowledge base in Open Knowledge Format (assignment summary and project notes)
-postman/    Postman collection for testing and demonstrating the API
+backend/            ASP.NET Core Minimal API
+client/             React client
+database/           JSON exports of both collections and indexes.txt
+okf/                Knowledge base in Open Knowledge Format (assignment summary and project notes)
+postman/            Postman collection for testing and demonstrating the API
+docker-compose.yml  starts the whole application in Docker
 ```
